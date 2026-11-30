@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lembrete: simulacro de evacuação</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  .cena{display:flex;justify-content:flex-start;padding:16px 0 18px 18px}
+  .postit{position:relative;box-sizing:border-box;width:380px;min-height:150px;padding:26px 22px 16px;background:linear-gradient(170deg,#FFF59A 0%,#FFE868 100%);color:#3A3320;font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;box-shadow:3px 8px 14px rgba(0,0,0,.18);transform-origin:50% 6px;animation:balancar 3.6s ease-in-out infinite;border-radius:2px 2px 18px 2px}
+  .postit:hover{animation-play-state:paused}
+  .postit::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(-3deg)}
+  .postit::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,#F2D84E 50%,transparent 50%);border-radius:0 0 18px 0}
+  .tit{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:700;line-height:1;color:#B03A2E;margin:0 0 8px}
+  .tit svg{flex:0 0 auto;animation:tocar 1.4s ease-in-out infinite}
+  p{margin:0 0 6px;font-size:24px;font-weight:600;line-height:1.1}
+  .so{color:#B03A2E}
+  a{display:inline-block;margin-top:4px;font-size:22px;font-weight:700;color:#24384A;text-decoration:none;border-bottom:2px solid #24384A}
+  a:hover{color:#B03A2E;border-color:#B03A2E}
+  .nota{position:absolute;top:6px;right:10px;font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#8A7A3A}
+  @keyframes balancar{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2deg) translateY(2px)}}
+  @keyframes tocar{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}}
+  @media (prefers-reduced-motion:reduce){.postit,.tit svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="cena">
+  <div class="postit" role="note" aria-label="Lembrete: simulacro de evacuação">
+    <span class="nota">só para a professora</span>
+    <div class="tit">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#B03A2E"/><circle cx="12" cy="19.5" r="2" fill="#B03A2E"/></svg>
+      Simulacro de evacuação
+    </div>
+    <p id="txt">Explicar aos alunos o que fazer.</p>
+    <p class="so" id="so" hidden>Só na turma de terça e quinta.</p>
+    <a href="simulacro-evacuacao.html" target="_blank" rel="noopener">Abrir a infografia (sala 2.3) ›</a>
+  </div>
+</div>
+<script>
+  var t=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
+  if(t==='a2'){document.getElementById('so').hidden=false;}
+</script>
+</body>
+</html>
