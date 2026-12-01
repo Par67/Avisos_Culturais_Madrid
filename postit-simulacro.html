@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lembrete: simulacro de evacuação</title>
+<title>Simulacro</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;padding:0;background:transparent;overflow:hidden}
@@ -12,7 +12,8 @@
   .postit:hover{animation-play-state:paused}
   .postit::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(-3deg)}
   .postit::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,#F2D84E 50%,transparent 50%);border-radius:0 0 18px 0}
-  .tit{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:700;line-height:1;color:#B03A2E;margin:0 0 8px}
+  .postit{display:flex;align-items:center;justify-content:center}
+  .tit{display:flex;align-items:center;gap:14px;font-size:68px;font-weight:700;line-height:1;color:#B03A2E;margin:0}
   .tit svg{flex:0 0 auto;animation:tocar 1.4s ease-in-out infinite}
   p{margin:0 0 6px;font-size:24px;font-weight:600;line-height:1.1}
   .so{color:#B03A2E}
@@ -26,20 +27,12 @@
 </head>
 <body>
 <div class="cena">
-  <div class="postit" role="note" aria-label="Lembrete: simulacro de evacuação">
-    <span class="nota">só para a professora</span>
+  <div class="postit" role="note" aria-label="Simulacro">
     <div class="tit">
-      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#B03A2E"/><circle cx="12" cy="19.5" r="2" fill="#B03A2E"/></svg>
-      Simulacro de evacuação
+      <svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#B03A2E"/><circle cx="12" cy="19.5" r="2" fill="#B03A2E"/></svg>
+      Simulacro
     </div>
-    <p id="txt">Explicar aos alunos o que fazer.</p>
-    <p class="so" id="so" hidden>Só na turma de terça e quinta.</p>
-    <a href="simulacro-evacuacao.html" target="_blank" rel="noopener">Abrir a infografia (sala 2.3) ›</a>
   </div>
 </div>
-<script>
-  var t=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
-  if(t==='a2'){document.getElementById('so').hidden=false;}
-</script>
 </body>
 </html>
