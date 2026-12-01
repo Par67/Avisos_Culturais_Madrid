@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árvore dos desejos · Como escrever o desejo</title>
+<style>
+:root{--a2:#2F6B4F;--b1:#B5677D;--b21:#3E9C94;--ouro:#C9A13B;--verm:#B23A48;--txt:#24303a;--fundo:#FBF7EF}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);background:var(--fundo);min-height:100vh}
+header{position:relative;padding:18px 18px 70px;color:#fff;background:linear-gradient(135deg,#1f4d39,#2F6B4F 55%,#B23A48);overflow:hidden;text-align:center}
+header small{display:block;opacity:.85;font-size:13px;letter-spacing:.5px}
+header h1{margin:6px 0 2px;font-size:clamp(26px,5vw,40px)}
+header p{margin:0;font-size:17px;opacity:.95}
+.neve{position:absolute;top:-10px;color:#fff;opacity:.8;animation:cair linear infinite;pointer-events:none}
+@keyframes cair{to{transform:translateY(260px) rotate(200deg)}}
+.niveis{display:flex;gap:10px;justify-content:center;margin:-44px auto 0;position:relative;z-index:2;flex-wrap:wrap;padding:0 10px}
+.niveis button{border:0;border-radius:999px;padding:12px 26px;font-size:18px;font-weight:700;cursor:pointer;background:#fff;color:var(--txt);box-shadow:0 4px 14px rgba(0,0,0,.15);transition:transform .2s}
+.niveis button:hover{transform:translateY(-2px)}
+.niveis button.on{color:#fff}
+.niveis button.on[data-n=A2]{background:var(--a2)}.niveis button.on[data-n=B1]{background:var(--b1)}.niveis button.on[data-n=B21]{background:var(--b21)}
+main{max-width:980px;margin:0 auto;padding:22px 14px 60px}
+.passo{background:#fff;border-radius:18px;padding:18px 18px 14px;margin:16px 0;box-shadow:0 3px 12px rgba(0,0,0,.07);border-left:8px solid var(--cor);opacity:0;transform:translateY(16px);animation:entrar .6s forwards}
+.passo:nth-child(2){animation-delay:.15s}.passo:nth-child(3){animation-delay:.3s}.passo:nth-child(4){animation-delay:.45s}.passo:nth-child(5){animation-delay:.6s}
+@keyframes entrar{to{opacity:1;transform:none}}
+.passo h2{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:10px;color:var(--cor)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cor);color:#fff;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid var(--c);color:var(--c);background:#fff;border-radius:12px;padding:9px 14px;font-size:17px;font-weight:600;cursor:pointer;transition:all .2s}
+.chip:hover{transform:translateY(-2px) scale(1.03)}
+.chip.sel{background:var(--c);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.chip i{font-style:normal;font-weight:400;opacity:.75;font-size:14px}
+.frase{min-height:84px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:16px;background:repeating-linear-gradient(45deg,#fffaf0,#fffaf0 12px,#fff4dc 12px,#fff4dc 24px);border:3px dashed var(--ouro);font-size:clamp(20px,3.4vw,28px);font-weight:700}
+.bloco{padding:6px 14px;border-radius:12px;color:#fff;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.vazio{color:#a89b7c;font-weight:500;font-size:18px}
+.acoes{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:var(--cor)}
+.btn.sec{background:#fff;color:var(--cor);border:2px solid var(--cor)}
+.exemplos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ex{background:linear-gradient(135deg,#fff,#f7f3ea);border-radius:14px;padding:14px 14px 12px 48px;position:relative;font-size:17px;cursor:pointer;border:1px solid #eee3cc;transition:transform .2s}
+.ex:hover{transform:rotate(-1deg) scale(1.02)}
+.ex::before{content:"";position:absolute;left:14px;top:15px;width:22px;height:22px;border-radius:50%;background:var(--cor);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15)}
+.ex .exp{display:block;margin-top:6px;font-size:14px;color:#6b6250}
+.atencao{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.at{border-radius:14px;padding:12px 14px;background:#fff6f4;border:2px solid #f1c7c0;font-size:17px}
+.at .mal{color:var(--verm);text-decoration:line-through;text-decoration-thickness:2px}
+.at .bem{color:var(--a2);font-weight:800}
+.at .seta{display:inline-block;margin:0 6px;animation:pulsa 1.2s infinite}
+@keyframes pulsa{50%{transform:translateX(5px)}}
+.at small{display:block;color:#6b6250;margin-top:4px;font-size:14px}
+.dica{background:#fffbe6;border-radius:14px;padding:12px 16px;border:2px dashed var(--ouro);font-size:16px;margin-top:10px}
+#ecra{position:fixed;top:12px;right:12px;z-index:9999;border:0;border-radius:12px;padding:10px 14px;background:#fff;color:#24303a;font-weight:700;font-size:15px;box-shadow:0 3px 12px rgba(0,0,0,.25);cursor:pointer}
+footer{text-align:center;color:#8a7f69;font-size:13px;padding:0 0 24px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.passo{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<button id="ecra" aria-label="Ecrã completo">⛶ Ecrã completo</button>
+<header>
+  <small>Departamento de Português · EOI de Móstoles</small>
+  <h1>A árvore dos desejos</h1>
+  <p>Construa o desejo da sua mesa, bloco a bloco</p>
+</header>
+<div class="niveis" role="tablist">
+  <button data-n="A2" class="on">A2</button>
+  <button data-n="B1">B1</button>
+  <button data-n="B21">B2.1</button>
+</div>
+<main id="app"></main>
+<footer>Toque num exemplo para o ouvir.</footer>
+<script>
+const D={
+ A2:{cor:'#2F6B4F',passos:[
+  {t:'Escolha o começo',c:'#2F6B4F',o:[['Desejamos'],['Queremos'],['Para o próximo ano:']]},
+  {t:'Escolha o que deseja',c:'#B23A48',o:[['muita saúde','salud'],['paz'],['muito amor'],['muita sorte','suerte'],['muita alegria'],['um ano feliz'],['mais tempo livre'],['muitas viagens','viajes'],['novos amigos']]},
+  {t:'Para quem?',c:'#C9A13B',o:[['para todos'],['para a nossa turma'],['para as nossas famílias'],['para o mundo']]}],
+  ex:[['Desejamos muita saúde e paz para todos.','«muita» com «saúde» porque «saúde» é feminino.'],
+      ['Queremos visitar Lisboa e o Rio de Janeiro.','Depois de «queremos» vem o verbo no infinitivo: visitar, falar, viajar.'],
+      ['Desejamos um ano feliz para a nossa turma.','«a nossa turma»: em português, «nossa» leva artigo.'],
+      ['Queremos falar muito português no próximo ano.','«no próximo ano» = «el año que viene».'],
+      ['Desejamos muito amor e muita sorte para as nossas famílias.','«muito amor» (masculino) e «muita sorte» (feminino).'],
+      ['Para o próximo ano: mais tempo livre e menos trabalho!','Uma frase curta também é um desejo!']],
+  at:[['salude','saúde','Em português não há «e» no fim.'],['felicidad','felicidade','Palavras em «-dad» acabam em «-dade».'],['viajes','viagens','Em «-agem» o plural é «-agens».'],['suerte','sorte','A palavra muda muito: sorte.'],['nuestra clase','a nossa turma','«turma» é o grupo de alunos.']],
+  dica:'Juntem duas ideias com «e»: «saúde e paz», «amor e sorte».'},
+ B1:{cor:'#B5677D',passos:[
+  {t:'Escolha o começo',c:'#B5677D',o:[['Esperamos'],['O nosso desejo é'],['Gostávamos de'],['No próximo ano, vamos']]},
+  {t:'Escolha a ação (infinitivo)',c:'#7C6BA6',o:[['ter mais tempo livre'],['passar no exame'],['falar melhor português'],['viajar juntos'],['estar com a família'],['encontrar um bom trabalho'],['conhecer um país de língua portuguesa'],['continuar a estudar juntos']]},
+  {t:'Junte mais uma ideia',c:'#A9824F',o:[['e também ser felizes'],['porque gostamos muito desta turma'],['para conhecer pessoas novas'],['com muita saúde']]}],
+  ex:[['Esperamos passar no exame e viajar juntos a um país de língua portuguesa.','«Esperamos» + infinitivo: sem complicações!'],
+      ['O nosso desejo é ter mais tempo livre para estar com a família.','«O nosso desejo é» + infinitivo.'],
+      ['Gostávamos de conhecer Cabo Verde no próximo ano.','«Gostávamos de» é uma forma educada de dizer «queremos».'],
+      ['No próximo ano, vamos continuar a estudar juntos.','«vamos» + infinitivo para planos.'],
+      ['Esperamos encontrar um bom trabalho e ter mais tempo para viajar.','Duas ideias com «e».'],
+      ['Desejamos a todos um ano tranquilo, com muita saúde.','«Desejamos a todos…» também funciona.']],
+  at:[['aprovar o exame','passar no exame','Em português passa-se num exame.'],['tener tiempo','ter tempo','«ter», não «tener».'],['gostávamos conhecer','gostávamos de conhecer','«gostar» leva sempre «de».'],['continuar estudando','continuar a estudar','Em português europeu: continuar a + infinitivo.']],
+  dica:'Sem complicações: depois de «Esperamos», «O nosso desejo é» e «Gostávamos de» vem sempre o infinitivo.'},
+ B21:{cor:'#3E9C94',passos:[
+  {t:'Escolha o começo (conjuntivo!)',c:'#3E9C94',o:[['Esperamos que'],['Espero que'],['Desejamos que'],['Oxalá'],['Que']]},
+  {t:'Quem e o quê? (conjuntivo)',c:'#5B5FA8',o:[['todos passem no exame'],['a nossa turma continue unida'],['possamos viajar juntos'],['as nossas famílias tenham saúde'],['haja mais paz no mundo'],['todos estejam bem']]},
+  {t:'Quando?',c:'#5E7488',o:[['no próximo ano'],['em 2027'],['quando chegar o verão'],['sempre']]}],
+  ex:[['Esperamos que todos passem no exame.','Esperar que + conjuntivo: passem.'],
+      ['Espero que a nossa turma continue unida no próximo ano.','continuar → continue.'],
+      ['Oxalá possamos viajar juntos a Lisboa!','poder → possamos (não «podamos»).'],
+      ['Que as nossas famílias tenham um ano tranquilo.','ter → tenham.'],
+      ['Desejamos que haja mais paz no mundo.','haver → haja.'],
+      ['Quando chegar o verão, que estejamos todos de férias!','Quando + futuro do conjuntivo: chegar.']],
+  at:[['podamos','possamos','O conjuntivo de «poder» é «possa».'],['tengan','tenham','ter → tenha, tenhamos, tenham.'],['haya','haja','haver → haja.'],['cuando llegue','quando chegar','No futuro: «quando» + futuro do conjuntivo.']],
+  dica:'Depois de «que» e de «oxalá», o verbo vai para o conjuntivo: passem, tenham, possamos, haja.'}
+};
+let N='A2', sel=[];
+const app=document.getElementById('app');
+function falar(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang==='pt-PT');if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+function plim(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.type='triangle';g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.4);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.4);}catch(e){}}
+function frase(){const d=D[N];return sel.map((s,i)=>s?{t:s,c:d.passos[i].c}:null).filter(Boolean)}
+function texto(){let t=frase().map(b=>b.t).join(' ');if(N==='A2'&&sel[0]==='Para o próximo ano:'){t=t;}return t? t.charAt(0).toUpperCase()+t.slice(1)+(/[.!]$/.test(t)?'':'.') :''}
+function render(){
+ const d=D[N]; document.documentElement.style.setProperty('--cor',d.cor);
+ let h='';
+ d.passos.forEach((p,i)=>{h+=`<section class="passo" style="--cor:${p.c}"><h2><span class="num">${i+1}</span>${p.t}</h2><div class="chips">`+p.o.map(o=>`<button class="chip${sel[i]===o[0]?' sel':''}" style="--c:${p.c}" data-i="${i}" data-v="${o[0]}">${o[0]}${o[1]?` <i>(${o[1]})</i>`:''}</button>`).join('')+`</div></section>`});
+ const f=frase();
+ h+=`<section class="passo" style="--cor:#C9A13B"><h2><span class="num">★</span>O desejo da sua mesa</h2><div class="frase">${f.length?f.map(b=>`<span class="bloco" style="background:${b.c}">${b.t}</span>`).join(''):'<span class="vazio">Escolha um bloco de cada cor…</span>'}</div><div class="acoes"><button class="btn" id="ouvir">🔊 Ouvir</button><button class="btn sec" id="limpar">Começar de novo</button></div><div class="dica">💡 ${d.dica}</div></section>`;
+ h+=`<section class="passo"><h2><span class="num">✎</span>Mais exemplos</h2><div class="exemplos">`+d.ex.map(e=>`<div class="ex" data-f="${e[0]}">«${e[0]}»<span class="exp">${e[1]}</span></div>`).join('')+`</div></section>`;
+ h+=`<section class="passo" style="--cor:#B23A48"><h2><span class="num">!</span>Atenção: portunhol</h2><div class="atencao">`+d.at.map(a=>`<div class="at"><span class="mal">${a[0]}</span><span class="seta">➜</span><span class="bem">${a[1]}</span><small>${a[2]}</small></div>`).join('')+`</div></section>`;
+ app.innerHTML=h;
+ app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel[i]=sel[i]===b.dataset.v?null:b.dataset.v;plim();render();const t=texto();if(sel.filter(Boolean).length===D[N].passos.length)falar(t)});
+ app.querySelectorAll('.ex').forEach(e=>e.onclick=()=>falar(e.dataset.f));
+ document.getElementById('ouvir').onclick=()=>falar(texto()||'Escolha um bloco de cada cor.');
+ document.getElementById('limpar').onclick=()=>{sel=[];render()};
+ app.querySelectorAll('.passo').forEach(p=>p.style.animation='none'); requestAnimationFrame(()=>app.querySelectorAll('.passo').forEach(p=>p.style.animation=''));
+}
+document.querySelectorAll('.niveis button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.niveis button').forEach(x=>x.classList.remove('on'));b.classList.add('on');N=b.dataset.n;sel=[];render()});
+const q=(new URLSearchParams(location.search).get('n')||'').toUpperCase().replace('.','');if(D[q]){N=q;document.querySelectorAll('.niveis button').forEach(x=>x.classList.toggle('on',x.dataset.n===q))}
+render();
+for(let i=0;i<22;i++){const s=document.createElement('span');s.className='neve';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.fontSize=(8+Math.random()*14)+'px';s.style.animationDuration=(5+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*8)+'s';document.querySelector('header').appendChild(s)}
+const be=document.getElementById('ecra');be.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>be.textContent=document.fullscreenElement?'✕ Sair do ecrã completo':'⛶ Ecrã completo');
+</script>
+</body>
+</html>
