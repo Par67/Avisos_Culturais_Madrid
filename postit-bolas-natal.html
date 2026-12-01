@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolas de Natal</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  .cena{display:flex;justify-content:flex-start;padding:16px 0 18px 18px}
+  .postit{position:relative;box-sizing:border-box;width:380px;min-height:150px;padding:26px 22px 16px;background:linear-gradient(170deg,#FFF59A 0%,#FFE868 100%);color:#3A3320;font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;box-shadow:3px 8px 14px rgba(0,0,0,.18);transform-origin:50% 6px;animation:balancar 3.6s ease-in-out infinite;border-radius:2px 2px 18px 2px}
+  .postit:hover{animation-play-state:paused}
+  .postit::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);transform:rotate(-3deg)}
+  .postit::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,#F2D84E 50%,transparent 50%);border-radius:0 0 18px 0}
+  .postit{display:flex;align-items:center;justify-content:center}
+  .tit{display:flex;align-items:center;gap:14px;font-size:54px;white-space:nowrap;font-weight:700;line-height:1;color:#B03A2E;margin:0}
+  .tit svg{flex:0 0 auto;animation:tocar 1.4s ease-in-out infinite}
+  p{margin:0 0 6px;font-size:24px;font-weight:600;line-height:1.1}
+  .so{color:#B03A2E}
+  a{display:inline-block;margin-top:4px;font-size:22px;font-weight:700;color:#24384A;text-decoration:none;border-bottom:2px solid #24384A}
+  a:hover{color:#B03A2E;border-color:#B03A2E}
+  .nota{position:absolute;top:6px;right:10px;font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#8A7A3A}
+  @keyframes balancar{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2deg) translateY(2px)}}
+  .turma{margin-top:4px;font-size:26px;font-weight:700;color:#24384A}
+  .postit{flex-direction:column}
+  @keyframes tocar{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}}
+  @media (prefers-reduced-motion:reduce){.postit,.tit svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="cena">
+  <div class="postit" role="note" aria-label="Bolas de Natal">
+    <div class="tit">
+      <svg width="50" height="56" viewBox="0 0 24 27" aria-hidden="true"><rect x="9.5" y="1" width="5" height="4" rx="1" fill="#C9A13B"/><circle cx="12" cy="16" r="10" fill="#B03A2E"/><path d="M3 14.5c6 2.5 12 2.5 18 0" stroke="#F3D36B" stroke-width="1.6" fill="none"/><path d="M3.6 19c5.6 2.3 11.2 2.3 16.8 0" stroke="#F3D36B" stroke-width="1.2" fill="none"/><circle cx="8.5" cy="11" r="1.8" fill="#fff" opacity=".55"/></svg>
+      Bolas de Natal
+    </div>
+    <div class="turma" id="turma" hidden>Turma de terça e quinta</div>
+  </div>
+</div>
+<script>
+  if((new URLSearchParams(location.search).get('t')||'').toLowerCase()==='a2tq'){document.getElementById('turma').hidden=false;}
+</script>
+</body>
+</html>
