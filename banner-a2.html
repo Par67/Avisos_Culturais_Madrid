@@ -59,6 +59,7 @@
   .banda.correio .etiqueta svg{display:none}
   .banda.correio .etiqueta .env{display:block}
   .banda.correio .item{font-style:normal}
+  .banda.correio{cursor:default}
   .banda.correio{background:#EEF4EE}
   .banda.correio .etiqueta{background:#4F7A5C;color:#F7FAF7}
   .banda.correio .item em{color:#3E6B4C}
@@ -80,7 +81,7 @@
   if (m) { agora = new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0); }
   var aval = new Date(2026, 10, 27, 0, 0, 0);
   var festas = new Date(2026, 11, 18, 0, 0, 0);
-  var correio = new Date(2026, 11, 10, 0, 0, 0); /* correio eletrónico da EducaMadrid até 17/12 */
+  var correio = new Date(2026, 11, 4, 0, 0, 0); /* correio eletrónico da EducaMadrid até 17/12 */
   var simIni = new Date(2026, 11, 3, 0, 0, 0);
   var simFim = new Date(2026, 11, 10, 0, 0, 0);
   var banda = document.getElementById('banda');
@@ -90,16 +91,30 @@
       document.getElementById(x).hidden = (x !== id);
     });
   }
-  if (agora >= simIni && agora < simFim) {
+  function simul() {
     mostra('aviso-4');
-    banda.classList.add('simul');
+    banda.classList.remove('correio'); banda.classList.add('simul');
     etiqueta.textContent = 'Segurança';
     banda.setAttribute('aria-label', 'Segurança: simulacro de evacuação em caso de incêndio na sala 2.3. Se faltou à aula, leia com atenção o que deve fazer quando soar o alarme. Carregue aqui para abrir as instruções.');
     banda.setAttribute('role', 'link');
     banda.tabIndex = 0;
-    var abre = function () { window.open('simulacro-evacuacao.html', '_blank', 'noopener'); };
-    banda.addEventListener('click', abre);
-    banda.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } });
+  }
+  function correioAviso() {
+    mostra('aviso-5');
+    banda.classList.remove('simul'); banda.classList.add('correio');
+    etiqueta.textContent = 'Correio';
+    banda.setAttribute('aria-label', 'Correio: todos os alunos têm direito a um correio eletrónico da EducaMadrid. É gratuito. Abra www.educa.madrid.org e clique em Correo. Entre com o mesmo utilizador e a mesma palavra-passe da plataforma EducaMadrid. O seu endereço é o seu utilizador mais @educa.madrid.org. Exemplo: ana.lopez5@educa.madrid.org.');
+    banda.setAttribute('role', 'marquee');
+    banda.removeAttribute('tabindex');
+  }
+  var abre = function () { if (banda.classList.contains('simul')) window.open('simulacro-evacuacao.html', '_blank', 'noopener'); };
+  banda.addEventListener('click', abre);
+  banda.addEventListener('keydown', function (e) { if (banda.classList.contains('simul') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abre(); } });
+  if (agora >= simIni && agora < simFim) {
+    /* Simulacro e correio alternam a cada 40 segundos */
+    simul();
+    var vez = 0;
+    setInterval(function () { if (banda.matches(':hover')) return; vez = 1 - vez; if (vez) correioAviso(); else simul(); }, 40000);
   } else if (agora >= correio && agora < festas) {
     mostra('aviso-5');
     banda.classList.add('correio');
