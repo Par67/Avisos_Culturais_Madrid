@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotovias contra Corujas · UD4</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: concurso de televisão para adultos, alegre mas limpo
+   IDEA: a revista da Leonor, «cotovia ou coruja?»: madrugadores contra noctívagos
+   PICTURE: marcador com duas aves (sol / lua) e um despertador que se esvazia
+   COLOUR and TYPE: paleta A2 (teal, dourado, creme), Caveat nos títulos, Nunito Sans grande para projetar
+   LAYOUT: barra do marcador em cima, pergunta grande ao centro, 4 opções em grelha 2×2 */
+:root{color-scheme:light;--t:#1F5C66;--g:#C48A12;--r:#B3261E;--bg:#FAF6EE;--bd:#E3DCCB;--ink:#2B2B2B;--soft:#F6F7FC;--blue:#3D4380;--ok:#2E7D4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 "Nunito Sans",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid var(--g);outline-offset:3px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:var(--t);color:#fff;padding:14px max(3vw,14px)}
+.team{display:flex;align-items:center;gap:14px;border-radius:18px;padding:8px 14px;transition:background .3s}
+.team.a{justify-self:start}.team.b{justify-self:end;justify-content:flex-end;text-align:right}
+.team.on{background:#ffffff22;box-shadow:inset 0 0 0 3px #F3D58A}
+.team svg{width:54px;height:54px;flex:none}
+.team .nm{font:700 clamp(22px,2.6vw,34px)/1 Caveat,cursive;color:#F3D58A}
+.team .pt{font:900 clamp(34px,4.5vw,60px)/1 "Nunito Sans";font-variant-numeric:tabular-nums}
+.clock{position:relative;width:86px;height:86px}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock b{position:absolute;inset:0;display:grid;place-items:center;font:900 30px/1 "Nunito Sans"}
+.clock.ring{animation:shake .12s linear 8}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+main{flex:1;display:flex;flex-direction:column;gap:clamp(14px,2.5vh,28px);padding:clamp(16px,3vh,36px) max(4vw,16px);max-width:1300px;width:100%;margin:0 auto}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#5a5a5a;font-size:16px}
+.who{font-weight:900;color:var(--t)}
+.q{font:900 clamp(28px,4vw,54px)/1.15 "Nunito Sans";text-wrap:balance;margin:0}
+.q em{font-style:normal;color:var(--g);border-bottom:4px dashed var(--g)}
+.ctx{font-size:clamp(18px,1.8vw,24px);color:var(--blue);margin:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,20px)}
+.opt{background:#fff;border:3px solid var(--bd);border-radius:18px;padding:clamp(14px,2.4vh,26px) 20px;font-size:clamp(22px,2.7vw,36px);font-weight:700;text-align:left;display:flex;gap:14px;align-items:center;min-height:44px;color:var(--ink)}
+.opt span{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--t);color:#fff;font-size:.7em;flex:none}
+.opt:hover:not(:disabled){border-color:var(--t)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--r);border-color:var(--r);color:#fff;opacity:.85}
+.opt:disabled{cursor:default}
+.msg{min-height:1.6em;font:900 clamp(22px,2.4vw,32px)/1.2 "Nunito Sans";text-align:center}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--r)}
+.bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--t);color:#fff;border-radius:14px;padding:12px 26px;font-weight:900;min-height:48px}
+.btn.alt{background:#fff;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}
+.start{display:grid;place-items:center;text-align:center;gap:18px;flex:1}
+.start h1{font:700 clamp(46px,7vw,96px)/1 Caveat,cursive;color:var(--t);margin:0}
+.start p{max-width:760px;margin:0 auto;font-size:clamp(18px,1.8vw,22px)}
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:min(1100px,100%)}
+.rd{background:#fff;border:3px solid var(--bd);border-radius:18px;padding:18px;text-align:left;min-height:44px}
+.rd b{display:block;font:700 30px/1 Caveat,cursive;color:var(--t)}
+.rd small{color:#5a5a5a;font-size:16px}
+.rd:hover{border-color:var(--g)}
+.end h1{font-size:clamp(56px,8vw,110px)}
+.snd{position:fixed;right:12px;bottom:12px;font-size:14px;padding:8px 14px;min-height:40px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}.top{grid-template-columns:1fr 1fr}.clock{grid-column:1/-1;grid-row:2;justify-self:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cot" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#F3D58A"/><circle cx="44" cy="15" r="7" fill="#fff8"/><ellipse cx="29" cy="35" rx="14" ry="11" fill="#8a5a2b"/><circle cx="38" cy="25" r="8" fill="#8a5a2b"/><path d="M45 25l7 2-7 2z" fill="#C48A12"/><circle cx="40" cy="23" r="1.8" fill="#222"/><path d="M18 34q-6-8 2-12" stroke="#6b4420" stroke-width="3" fill="none"/></symbol>
+ <symbol id="cor" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#3D4380"/><path d="M47 12a8 8 0 1 0 4 12 7 7 0 0 1-4-12z" fill="#F3D58A"/><ellipse cx="29" cy="36" rx="13" ry="14" fill="#9a8a70"/><path d="M18 24l4-8 3 7M40 24l-4-8-3 7" fill="#9a8a70"/><circle cx="24" cy="30" r="5" fill="#fff"/><circle cx="34" cy="30" r="5" fill="#fff"/><circle cx="24" cy="30" r="2.3" fill="#222"/><circle cx="34" cy="30" r="2.3" fill="#222"/><path d="M27 35l2 3 2-3z" fill="#C48A12"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="team a" id="tA"><svg><use href="#cot"/></svg><div><div class="nm">Cotovias</div><div class="pt" id="pA">0</div></div></div>
+ <div class="clock" id="clk" aria-label="Tempo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffffff22" stroke="#ffffff33" stroke-width="4"/><circle id="arc" cx="20" cy="20" r="17" fill="none" stroke="#F3D58A" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg><b id="sec">20</b></div>
+ <div class="team b" id="tB"><div><div class="nm">Corujas</div><div class="pt" id="pB">0</div></div><svg><use href="#cor"/></svg></div>
+</header>
+
+<main id="app"></main>
+<button class="btn alt snd" id="snd" aria-pressed="false">Som: desligado</button>
+
+<script>
+{
+const R=[
+ {n:"Aula 1",t:"Acorda, Rosa!",s:"Rotinas, reflexos e palavras-íman",q:[
+  ["A avó Rosa ___ às seis da manhã.","",["levanta-se","se levanta","levanta-me","levanta"]],
+  ["A Carmen não ___ antes da uma.","",["se deita","deita-se","me deita","deita-te"]],
+  ["Antes do jantar, a Carmen diz:","Qual é a frase certa?",["Lavo as mãos.","Lavo-me as mãos.","Me lavo as mãos.","Lavo-me mãos."]],
+  ["A que horas é que tu ___?","",["te levantas","levantas-te","te levantas-te","levanta-te"]],
+  ["Nós ___ às sete.","",["levantamo-nos","levantamos-nos","nos levantamos","levantamos-me"]],
+  ["Eu também ___ cedo!","",["me deito","deito-me","me deito-me","deito-te"]],
+  ["O Sr. Joaquim ___ bebe café: prefere chá.","",["raramente","sempre","todos os dias","muitas vezes"]],
+  ["A Leonor trabalha à noite. De dia, ela ___.","",["dorme","dorme-se","se dorme","durme"]]]},
+ {n:"Aula 2",t:"O museu fechado",s:"As horas e as preposições",q:[
+  ["13:00","Que horas são?",["É uma hora.","São uma hora.","É as uma.","São as uma."]],
+  ["14:30","Que horas são?",["São duas e meia.","São as duas e meia.","É duas e meia.","São duas e média."]],
+  ["O museu fecha ___ seis.","",["às","as","a","nas"]],
+  ["13:40","Que horas são?",["São vinte para as duas.","São vinte para duas.","São as vinte para as duas.","É vinte para as duas."]],
+  ["A Carmen trabalha ___ manhã.","",["de","em","à","a"]],
+  ["___ fim de semana, a avó vai ao mercado.","",["Ao","Em","À","A"]],
+  ["Os bancos abrem ___.","Em Portugal: 08:30",["às oito e meia","às oito e média","nas oito e meia","a oito e meia"]],
+  ["Em Lisboa, a avó janta…","",["à noite, às oito","à noite, às onze","à tarde, às cinco","de madrugada"]]]},
+ {n:"Aula 3",t:"Quem vem jantar?",s:"Vir, ver, ler, sair, ter, pôr",q:[
+  ["Eu ___ o telejornal às oito.","",["vejo","veio","vio","vejo-me"]],
+  ["Na sexta, eles ___ jantar.","",["vêm","vem","veem","vienem"]],
+  ["Tu ___ o jornal todos os dias?","",["lês","lês-te","lees","leis"]],
+  ["A que horas ___ do trabalho?","(tu)",["sais","sales","sai","sais-te"]],
+  ["Eu ___ a mesa para o jantar.","",["ponho","pongo","pono","põe"]],
+  ["Nós ___ de Sevilha.","(vir)",["vimos","vemos","venimos","vimos-nos"]],
+  ["Eu ___ muitas saudades da avó.","",["tenho","tengo","teno","tem"]],
+  ["A Leonor ___ às nove para o hospital.","",["sai","sale","saí","sae"]]]},
+ {n:"Aula 4",t:"Combinamos?",s:"Ir + infinitivo, combinar e feriados",q:[
+  ["Amanhã, ___ almoçar com um amigo.","",["vou","vou a","vou ir","irei a"]],
+  ["No sábado, nós ___ ao Porto.","",["vamos","vamos ir","vamos a ir","imos"]],
+  ["Logo à noite, a avó ___ ver o telejornal.","",["vai","vai a","vai ir","va"]],
+  ["— Combinamos às dez?","Aceitar:",["Está bem, combinado!","Desculpa, não posso.","Amanhã não dá.","Não calha bem."]],
+  ["— Queres ir ao cinema?","Recusar:",["Desculpa, mas não posso.","Pode ser.","Boa ideia!","Está bem."]],
+  ["No dia 25 de Abril, comemora-se…","",["o Dia da Liberdade","o Natal","o Santo António","o Ano Novo"]],
+  ["O Santo António, em Lisboa, é no dia…","",["13 de junho","24 de junho","25 de abril","1 de dezembro"]],
+  ["O São João é a festa…","",["do Porto","de Lisboa","de Sevilha","de Madrid"]]]}
+];
+R.push({n:"Aula 5",t:"Grande final",s:"Um pouco de tudo",q:R.flatMap(r=>r.q.slice(0,4)).sort(()=>Math.random()-.5).slice(0,10)});
+const T=20,$=id=>document.getElementById(id),app=$("app");
+let st,timer,left,snd=false,ac=null;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const hl=x=>esc(x).replace("___","<em>&nbsp;?&nbsp;</em>");
+function beep(f,d){if(!snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function score(){$("pA").textContent=st.p[0];$("pB").textContent=st.p[1];$("tA").classList.toggle("on",st&&st.turn===0&&!st.done);$("tB").classList.toggle("on",st&&st.turn===1&&!st.done)}
+function tick(){$("sec").textContent=left;$("arc").style.strokeDashoffset=106.8*(1-left/T)}
+function stopT(){clearInterval(timer)}
+function startT(){stopT();left=T;tick();timer=setInterval(()=>{left--;tick();if(left<=0){stopT();$("clk").classList.add("ring");beep(880,.6);setTimeout(()=>$("clk").classList.remove("ring"),1000);timeUp()}},1000)}
+function menu(){stopT();st=null;$("pA").textContent=0;$("pB").textContent=0;$("tA").classList.remove("on");$("tB").classList.remove("on");
+ app.innerHTML=`<section class="start"><h1>Cotovias contra Corujas</h1><p>Quem se levanta cedo contra quem se deita tarde! A turma divide-se em duas equipas. Cada equipa responde na sua vez e tem 20 segundos. Se errar, a outra equipa pode roubar o ponto.</p><div class="rounds">${R.map((r,i)=>`<button class="rd" data-r="${i}"><b>${esc(r.t)}</b>${esc(r.n)} · <small>${esc(r.s)}</small></button>`).join("")}</div></section>`;
+ app.querySelectorAll(".rd").forEach(b=>b.onclick=()=>go(+b.dataset.r))}
+function go(r){const qs=R[r].q.map(q=>{const ok=q[2][0];return{q:q[0],c:q[1],ok,o:[...q[2]].sort(()=>Math.random()-.5)}});st={r,qs,i:0,p:[0,0],turn:0,steal:false,done:false};show()}
+function show(){const Q=st.qs[st.i];st.steal=false;st.locked=false;score();
+ app.innerHTML=`<div class="meta"><span>${esc(R[st.r].t)} · pergunta ${st.i+1} de ${st.qs.length}</span><span>Responde: <span class="who" id="who">${st.turn?"Corujas":"Cotovias"}</span></span></div>
+ ${Q.c?`<p class="ctx">${esc(Q.c)}</p>`:""}<h2 class="q">${hl(Q.q)}</h2>
+ <div class="opts">${Q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span>${"ABCD"[k]}</span>${esc(o)}</button>`).join("")}</div>
+ <div class="msg" id="msg" role="status"></div><div class="bar" id="bar"><button class="btn alt" id="menu">Menu</button></div>`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b));$("menu").onclick=menu;startT()}
+function pick(b){if(st.locked)return;const Q=st.qs[st.i],v=Q.o[+b.dataset.k],m=$("msg");
+ if(v===Q.ok){stopT();b.classList.add("ok");st.p[st.turn]++;score();m.className="msg ok";m.textContent=st.steal?"Ponto roubado!":"Certo! +1";beep(660,.25);end()}
+ else{b.classList.add("no");b.disabled=true;beep(200,.3);if(!st.steal){wrongSteal("Não! A outra equipa pode roubar o ponto.")}else{stopT();reveal("Ninguém acertou.")}}}
+function wrongSteal(t){st.steal=true;st.turn=1-st.turn;score();$("who").textContent=st.turn?"Corujas":"Cotovias";const m=$("msg");m.className="msg no";m.textContent=t;startT()}
+function timeUp(){if(!st||st.locked)return;if(!st.steal)wrongSteal("Tempo! A outra equipa pode roubar o ponto.");else reveal("Tempo!")}
+function reveal(t){const Q=st.qs[st.i];app.querySelectorAll(".opt").forEach(b=>{if(Q.o[+b.dataset.k]===Q.ok)b.classList.add("ok")});const m=$("msg");m.className="msg no";m.textContent=t;end()}
+function end(){st.locked=true;app.querySelectorAll(".opt").forEach(b=>b.disabled=true);const n=document.createElement("button");n.className="btn";n.textContent=st.i+1<st.qs.length?"Próxima pergunta":"Ver resultado";n.onclick=next;$("bar").appendChild(n);n.focus()}
+function next(){if(st.i+1<st.qs.length){st.i++;st.turn=st.i%2;show()}else fin()}
+function fin(){stopT();st.done=true;score();const[a,b]=st.p,w=a>b?"Ganham as Cotovias!":b>a?"Ganham as Corujas!":"Empate! Ganham as duas equipas.";beep(523,.2);setTimeout(()=>beep(784,.4),200);
+ app.innerHTML=`<section class="start end"><h1>${w}</h1><p style="font-size:clamp(28px,3.5vw,44px);font-weight:900">Cotovias ${a} · ${b} Corujas</p><div class="bar"><button class="btn" id="again">Jogar outra vez</button><button class="btn alt" id="menu">Menu</button></div></section>`;
+ $("again").onclick=()=>go(st.r);$("menu").onclick=menu}
+$("snd").onclick=e=>{snd=!snd;e.target.textContent="Som: "+(snd?"ligado":"desligado");e.target.setAttribute("aria-pressed",snd)};
+document.addEventListener("keydown",e=>{if(!st||st.locked&&e.key!=="Enter")return;const k="abcd".indexOf(e.key.toLowerCase());if(k>=0){const b=app.querySelector(`.opt[data-k="${k}"]:not(:disabled)`);b&&pick(b)}});
+menu();
+}
+</script>
+</body>
+</html>

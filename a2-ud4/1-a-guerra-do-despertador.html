@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A guerra do despertador · A2 UD4 · Departamento de Português · EOI de Móstoles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#1F3A5F; --terra:#B5603F; --mostarda:#C48A12; --creme:#FBF6EC; --creme2:#F1E8D8;
+  --texto:#2b2b2b; --carmen:#B47A10; --avo:#BE5078; --leonor:#2F7A6E; --joaquim:#7A5A3A;
+  --borda:#E3DCCB; --ima:#B5603F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--creme);color:var(--texto);font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:clamp(16px,3vw,40px) clamp(16px,5vw,80px) 80px;overflow-y:auto}
+.slide.on{display:flex}
+.slide.dark{background:var(--azul);color:#fff}
+.pill{align-self:flex-start;display:inline-block;background:var(--azul);color:#fff;border-radius:999px;padding:6px 16px;font-size:clamp(13px,1.3vw,16px);font-weight:700}
+.dark .pill{background:#0f2036}
+.tag{font-size:clamp(14px,1.4vw,18px);font-weight:800;color:var(--terra);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(40px,6vw,88px);line-height:1.02;margin:.2em 0 .15em}
+h2{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.4vw,52px);color:var(--azul);margin:.1em 0 .3em;line-height:1.1}
+.dark h2{color:#fff}
+.big{font-size:clamp(22px,2.7vw,40px);line-height:1.35}
+.mid{font-size:clamp(19px,2.1vw,30px);line-height:1.45}
+.small{font-size:clamp(16px,1.5vw,20px)}
+p.txt{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.f{color:var(--azul);font-weight:800;background:#E3ECF7;border-radius:8px;padding:0 .18em;white-space:nowrap}
+.pr{color:#fff;background:var(--azul);border-radius:7px;padding:0 .2em;font-weight:800}
+.im{color:#fff;background:var(--ima);border-radius:7px;padding:0 .22em;font-weight:800;white-space:nowrap}
+.es{font-style:italic;color:#7a6f60}
+.step{opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}
+.step.shown{opacity:1;transform:none;pointer-events:auto}
+/* scenes */
+.scene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2.5vw,36px);align-items:center;flex:1}
+.scene svg.ill{width:100%;height:auto;border-radius:22px;box-shadow:0 6px 24px rgba(31,58,95,.14);background:#fff}
+.when{display:inline-block;background:var(--mostarda);color:#fff;font-weight:800;border-radius:10px;padding:2px 12px;font-size:clamp(16px,1.6vw,22px);margin-bottom:8px}
+.say{border:3px solid;border-radius:18px;padding:8px 14px;margin:10px 0;background:#fff;font-size:clamp(18px,1.9vw,27px);line-height:1.35;position:relative}
+.say b{display:block;font-size:.72em;letter-spacing:.03em}
+.say.c{border-color:var(--carmen)} .say.c b{color:var(--carmen)}
+.say.a{border-color:var(--avo)} .say.a b{color:var(--avo)}
+.say.l{border-color:var(--leonor)} .say.l b{color:var(--leonor)}
+.say.j{border-color:var(--joaquim)} .say.j b{color:var(--joaquim)}
+.say.x{border-color:#6B6A8E} .say.x b{color:#6B6A8E}
+.nar{font-size:clamp(18px,1.9vw,27px);line-height:1.45;text-align:justify;hyphens:auto}
+.box{background:#fff;border:2px solid var(--borda);border-radius:18px;padding:14px 18px}
+.ask{background:#FFF4DC;border:2px dashed var(--mostarda);border-radius:16px;padding:10px 16px;font-size:clamp(17px,1.8vw,25px);margin-top:12px}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+.card{background:#fff;border-radius:20px;border:3px solid var(--borda);padding:10px 12px 14px;text-align:center}
+.card svg{width:100%;max-width:170px;height:auto}
+.card h3{margin:.2em 0;font-family:Fraunces,Georgia,serif;font-size:clamp(19px,1.9vw,28px)}
+.card p{margin:0;font-size:clamp(15px,1.4vw,19px);line-height:1.35}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;background:var(--azul);color:#fff;font-size:clamp(16px,1.6vw,21px)}
+.btn.lite{background:#E3ECF7;color:var(--azul)}
+.reveal{cursor:pointer}
+/* quiz quem */
+.qq{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.qrow{background:#fff;border:2px solid var(--borda);border-radius:16px;padding:5px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.qrow .qt{font-size:clamp(18px,1.9vw,26px);flex:1 1 320px}
+.faces{display:flex;gap:8px}
+.face{width:clamp(46px,4.4vw,56px);height:clamp(46px,4.4vw,56px);border-radius:50%;border:3px solid var(--borda);background:#fff;cursor:pointer;padding:0;overflow:hidden}
+.face svg{width:100%;height:100%}
+.face.ok{border-color:#2E8B57;box-shadow:0 0 0 4px #CDEBD9}
+.face.no{border-color:#C0504D;opacity:.5}
+/* lists of examples */
+.exs{display:flex;flex-direction:column;gap:14px;margin:8px 0}
+.ex{font-size:clamp(22px,2.6vw,38px);background:#fff;border-radius:16px;padding:8px 18px;border:2px solid var(--borda)}
+.who{font-size:.6em;color:#8a7f6e;display:block}
+/* regra */
+.gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--mostarda);text-align:center;cursor:pointer;color:transparent;transition:.3s}
+.gap.open{color:var(--azul);font-weight:800}
+.rule{background:#fff;border-left:10px solid var(--ima);border-radius:16px;padding:16px 22px;font-size:clamp(22px,2.6vw,38px);line-height:1.35}
+.magnets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.mg{display:inline-flex;align-items:center;gap:6px;background:var(--ima);color:#fff;font-weight:800;border-radius:12px;padding:6px 12px;font-size:clamp(18px,2vw,28px)}
+.mg svg{width:1em;height:1em}
+/* lab */
+.lab{display:flex;flex-direction:column;gap:12px;flex:1}
+.lab .choices{display:flex;flex-wrap:wrap;gap:8px}
+.lab .choices button{font:inherit;border:2px solid var(--borda);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;font-size:clamp(15px,1.5vw,19px)}
+.lab .choices button.sel{border-color:var(--azul);background:#E3ECF7;font-weight:800}
+.stagewrap{position:relative;background:#fff;border-radius:22px;border:2px solid var(--borda);min-height:220px;padding:90px 16px 26px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;position:relative;z-index:2}
+.blk{display:inline-block;border-radius:12px;padding:6px 14px;font-weight:800;font-size:clamp(22px,3vw,44px);background:#F1E8D8;color:#3b3328;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .35s,max-width .5s,padding .5s,background .3s,box-shadow .3s;white-space:nowrap}
+.blk.v{background:#E3ECF7;color:var(--azul)}
+.blk.m{background:#F6E0D6;color:var(--terra)}
+.blk.m.on{background:var(--ima);color:#fff;box-shadow:0 0 0 6px rgba(181,96,63,.25),0 0 30px rgba(181,96,63,.55);animation:pulse 1s infinite}
+.blk.s{background:#EFEDE7;color:#6b6457}
+.blk.up{opacity:0;transform:translateY(-40px)}
+.blk.p{background:var(--azul);color:#fff}
+.blk.slot{max-width:0;padding-left:0;padding-right:0;opacity:0;overflow:hidden}
+.blk.v.join{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:-10px}
+.blk.p.join{border-top-left-radius:0;border-bottom-left-radius:0}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(181,96,63,.12),0 0 44px rgba(181,96,63,.7)}}
+.flyer{position:absolute;z-index:5;transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1),transform .3s}
+.flyer.hover{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.field{position:absolute;border:3px solid var(--ima);border-radius:50%;opacity:0;pointer-events:none;z-index:1}
+.field.go{animation:wave 1.1s ease-out 2}
+@keyframes wave{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(2.2)}}
+.cap{font-size:clamp(18px,2vw,28px);font-weight:800;color:var(--azul);min-height:1.4em}
+.why{font-size:clamp(16px,1.6vw,22px);color:#5e5547;min-height:1.3em}
+/* conj */
+.conj{display:grid;grid-template-columns:auto auto;gap:8px 22px;font-size:clamp(22px,2.6vw,38px);align-items:center;justify-content:start;background:#fff;border-radius:18px;padding:14px 22px;border:2px solid var(--borda)}
+.conj .pn{color:#8a7f6e;font-size:.75em}
+.fall{display:inline-block;color:var(--terra);transition:transform 1s ease-in,opacity 1s}
+.fall.down{transform:translateY(60px) rotate(40deg);opacity:0}
+/* ES contrast */
+.cmp{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 16px;font-size:clamp(19px,2.2vw,32px);align-items:center;background:#fff;border-radius:18px;padding:14px 20px;border:2px solid var(--borda)}
+.cmp .h{font-size:.65em;font-weight:800;color:#8a7f6e;letter-spacing:.05em}
+.cmp .eq{font-size:.8em}
+/* practice texts */
+.doc{background:#fff;border-radius:18px;border:2px solid var(--borda);padding:16px 22px;font-size:clamp(18px,1.95vw,27px);line-height:1.7;text-align:justify;hyphens:auto;max-width:1100px}
+.chat{background:#E9F3EE;border-radius:20px;padding:14px;max-width:1000px;display:flex;flex-direction:column;gap:10px}
+.msg{background:#fff;border-radius:16px;padding:10px 14px;font-size:clamp(18px,1.9vw,26px);line-height:1.65;max-width:92%;text-align:left}
+.msg.me{align-self:flex-end;background:#DFF5D8}
+.msg b{display:block;font-size:.7em}
+.opt{display:inline-flex;gap:6px;vertical-align:middle;flex-wrap:wrap}
+.opt button{font:inherit;font-size:.9em;border:2px solid var(--borda);background:#FBF6EC;border-radius:10px;padding:0 10px;cursor:pointer;line-height:1.5}
+.opt.done button{cursor:default}
+.opt button.ok{background:#CDEBD9;border-color:#2E8B57;font-weight:800}
+.opt button.hide{display:none}
+.opt .fix{color:#2E8B57;font-weight:800}
+.wr{font:inherit;font-size:.95em;width:7.5em;border:0;border-bottom:3px solid var(--mostarda);background:#FFF8E8;border-radius:6px 6px 0 0;padding:0 6px;text-align:center;color:var(--azul);font-weight:700}
+.wr.ok{border-color:#2E8B57;background:#E4F4EA}
+.wr.bad{border-color:#C0504D;background:#FBE9E7}
+.sol{color:#2E8B57;font-weight:800;font-size:.85em}
+.paren{color:#8a7f6e;font-size:.85em}
+.score{font-weight:800;color:var(--azul);font-size:clamp(18px,1.9vw,26px);margin-top:10px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.keys button{font:inherit;font-size:clamp(16px,1.6vw,22px);width:2.2em;height:2.2em;border-radius:10px;border:2px solid var(--borda);background:#fff;cursor:pointer;font-weight:800}
+.keys button.hot{background:var(--mostarda);color:#fff;border-color:var(--mostarda)}
+.model{background:#fff;border-left:8px solid var(--mostarda);border-radius:14px;padding:10px 16px;font-size:clamp(17px,1.8vw,25px);line-height:1.5;margin-top:10px}
+.model .k{font-weight:800;color:var(--mostarda)}
+/* chrome */
+.foot{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;color:#8a7f6e;border-top:1px solid var(--borda);background:rgba(251,246,236,.96);z-index:50;gap:10px}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{font:inherit;font-weight:800;border:2px solid var(--borda);background:#fff;border-radius:12px;height:40px;min-width:44px;padding:0 12px;cursor:pointer;color:var(--azul)}
+#count{min-width:4em;text-align:center;font-weight:700}
+#fs{position:fixed;top:10px;right:10px;z-index:100;font:inherit;font-weight:800;border:0;border-radius:12px;background:var(--azul);color:#fff;padding:8px 14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#duv{position:fixed;inset:0;background:rgba(20,30,50,.45);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+#duv.on{display:flex}
+#duv .pan{background:#fff;border-radius:18px;max-width:600px;width:100%;max-height:88vh;overflow:auto;padding:14px 16px}
+#duv input{width:100%;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--borda)}
+#duv details{border:2px solid var(--borda);border-radius:12px;margin-top:8px;padding:6px 10px}
+#duv summary{font-weight:800;cursor:pointer;color:var(--azul);font-size:16px}
+.sq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:6px}
+.sq div{border-radius:10px;padding:6px 8px;font-size:15px;line-height:1.35}
+.sq .s1{background:#E3ECF7}.sq .s2{background:#F6E0D6}.sq .s3{background:#FFF1CF}
+#duv .bot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:#6b6457;gap:8px}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;flex:1}
+.cover svg{width:100%;height:auto;border-radius:26px}
+@media (max-width:820px){
+  .scene,.cover{grid-template-columns:1fr}
+  .cast{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot .brand{display:none}
+  #fs .t{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<button id="fs" type="button" aria-label="Ecrã completo">⛶ <span class="t">Ecrã completo</span></button>
+
+<!-- 0 capa -->
+<section class="slide dark">
+  <span class="pill">Departamento de Português · EOI de Móstoles</span>
+  <div class="cover">
+    <div>
+      <div class="tag" style="color:#F2C86B">A2 · UD 4 «A tempo e horas»</div>
+      <h1>A guerra do despertador</h1>
+      <p class="mid" style="opacity:.9">Uma noite, um despertador escondido e uma manhã muito, muito atrasada.</p>
+    </div>
+    <div data-svg="cover"></div>
+  </div>
+</section>
+
+<!-- 1 aquecimento -->
+<section class="slide">
+  <span class="pill">Antes da história · em pares</span>
+  <h2>E a sua manhã, como começa?</h2>
+  <div class="big">
+    <p style="margin:.2em 0">A que horas se levanta durante a semana?</p>
+    <p style="margin:.2em 0">Precisa de despertador? É barulhento?</p>
+    <p style="margin:.2em 0">É uma pessoa da manhã ou da noite?</p>
+  </div>
+  <div class="model"><span class="k">Modelo</span><br>A: A que horas se levanta durante a semana?<br>B: Às sete e meia. Tenho dois despertadores, porque sou uma pessoa da noite!</div>
+</section>
+
+<!-- 2 personagens -->
+<section class="slide">
+  <span class="pill">A2 · UD 4 «A tempo e horas»</span>
+  <h2>Quem vive neste prédio?</h2>
+  <p class="mid" style="margin:0">Rua da Alegria, 12, Lisboa. Um prédio antigo com um elevador muito lento.</p>
+  <div class="cast">
+    <div class="card" style="border-color:var(--carmen)"><div data-svg="pc"></div><h3 style="color:var(--carmen)">Carmen</h3><p>É advogada. Amanhã começa o estágio num escritório do Chiado. Vive com a avó.</p></div>
+    <div class="card" style="border-color:var(--avo)"><div data-svg="pa"></div><h3 style="color:var(--avo)">Avó Rosa</h3><p>80 anos. Levanta-se às seis há cinquenta anos. O despertador dela é <b>muito</b> barulhento.</p></div>
+    <div class="card" style="border-color:var(--leonor)"><div data-svg="pl"></div><h3 style="color:var(--leonor)">Leonor</h3><p>A prima do 5.º andar. É enfermeira. Esta semana trabalha no hospital até à meia-noite.</p></div>
+    <div class="card" style="border-color:var(--joaquim)"><div data-svg="pj"></div><h3 style="color:var(--joaquim)">Sr. Joaquim</h3><p>O vizinho do 1.º andar. É padeiro. Às 8h30 deixa sempre pão quente à porta da Dona Rosa.</p></div>
+  </div>
+</section>
+
+<!-- 3 cena domingo 23h -->
+<section class="slide">
+  <span class="pill">A guerra do despertador</span>
+  <div class="scene">
+    <div data-svg="s1"></div>
+    <div>
+      <span class="when">Domingo, 23h00</span>
+      <p class="nar" style="margin:.2em 0">Alguém bate à porta da avó Rosa. É a Leonor, ainda com a farda do hospital, e não está contente.</p>
+      <div class="say l"><b>Leonor</b>Avó, esta semana deito-me às duas da manhã. E às seis o teu despertador acorda-me. Acorda o prédio todo!</div>
+      <div class="say a"><b>Avó Rosa</b>Querida, eu levanto-me às seis há cinquenta anos!</div>
+      <div class="say c"><b>Carmen</b>E amanhã preciso dele: às nove e meia tenho a primeira reunião no escritório!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 cena o plano -->
+<section class="slide">
+  <span class="pill">A guerra do despertador</span>
+  <div class="scene">
+    <div data-svg="s2"></div>
+    <div>
+      <span class="when">Domingo, 23h30</span>
+      <p class="nar" style="margin:.2em 0">A avó vai para a cama. Na cozinha, as duas primas falam baixinho.</p>
+      <div class="say c"><b>Carmen</b>Tenho uma ideia. O meu telemóvel desperta às sete. Escondo o despertador da avó nesta gaveta e amanhã acordo-a eu.</div>
+      <div class="say l"><b>Leonor</b>És a melhor prima do mundo! Assim deito-me tranquila.</div>
+      <p class="nar step" style="margin:.4em 0">Mas a Carmen não vê uma coisa: o telemóvel está em cima da mesa… com 2% de bateria.</p>
+      <div class="ask step">O que acontece amanhã de manhã? Diga a sua ideia antes de continuar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 cena silencio -->
+<section class="slide">
+  <span class="pill">A guerra do despertador</span>
+  <div class="scene">
+    <div data-svg="s3"></div>
+    <div>
+      <span class="when">Segunda-feira, 6h00 · 7h00</span>
+      <p class="nar">Às seis, silêncio total. Pela primeira vez em cinquenta anos, a avó não se levanta às seis. Às sete, o telemóvel da Carmen não toca: não tem bateria. As duas dormem como anjos.</p>
+      <p class="nar">No prédio, só uma pessoa está acordada: o Sr. Joaquim. Levanta-se sempre às quatro e às sete já tem a padaria cheia de pão quente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 cena 8h30 -->
+<section class="slide">
+  <span class="pill">A guerra do despertador</span>
+  <div class="scene">
+    <div data-svg="s4"></div>
+    <div>
+      <span class="when">Segunda-feira, 8h30</span>
+      <p class="nar" style="margin:.2em 0">O Sr. Joaquim sobe com o pão. Toca à campainha uma vez, duas vezes, três vezes…</p>
+      <div class="say j"><b>Sr. Joaquim</b>Dona Rosa? Está tudo bem? A senhora nunca se levanta depois das seis!</div>
+      <div class="say a"><b>Avó Rosa</b>Oito e meia?! Carmen, a tua reunião!</div>
+      <div class="say c"><b>Carmen</b>Ai, não! Não tenho tempo para nada: nem me penteio!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 cena corrida -->
+<section class="slide">
+  <span class="pill">A guerra do despertador</span>
+  <div class="scene">
+    <div data-svg="s5"></div>
+    <div>
+      <span class="when">Segunda-feira, 8h40 · 9h29</span>
+      <p class="nar">A Carmen veste-se em dois minutos. O elevador é muito lento, por isso desce a escada a correr. No 1.º andar, o Sr. Joaquim dá-lhe um pão com chouriço: «Para o caminho, menina!»</p>
+      <p class="nar">Às 9h29 entra no escritório, sem fôlego. A cliente olha para ela e sorri:</p>
+      <div class="say x"><b>A cliente</b>Bom dia, doutora. Também se levanta cedo para fazer pão? Tem farinha no casaco!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 final -->
+<section class="slide">
+  <span class="pill">A guerra do despertador</span>
+  <div class="scene">
+    <div data-svg="s6"></div>
+    <div>
+      <span class="when">Segunda-feira, 20h00</span>
+      <p class="nar" style="margin:.2em 0">Ao jantar, a Leonor chega com uma caixa para a avó: um despertador de luz.</p>
+      <div class="say l"><b>Leonor</b>Avó, este não faz barulho: às seis acende uma luz e acorda só a ti.</div>
+      <div class="say a"><b>Avó Rosa</b>Sem barulho? Então eu nunca me levanto!</div>
+      <div class="say c"><b>Carmen</b>Levantas-te, sim, avó. E eu já não me atraso: o telemóvel agora dorme carregado ao lado da minha cama!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 compreensão -->
+<section class="slide">
+  <span class="pill">Compreender a história</span>
+  <h2>Quem é? Toque na cara certa.</h2>
+  <div class="qq" id="quem"></div>
+  <div class="score" id="quemScore"></div>
+</section>
+
+<!-- 10 observe 1 -->
+<section class="slide">
+  <span class="pill">Observe</span>
+  <h2>Onde está o pronome?</h2>
+  <div class="exs">
+    <div class="ex"><span class="who">Avó Rosa</span>Eu <span class="f">levanto-<span class="pr">me</span></span> às seis.</div>
+    <div class="ex"><span class="who">Leonor</span>Esta semana <span class="f">deito-<span class="pr">me</span></span> às duas.</div>
+    <div class="ex"><span class="who">A história</span>A Carmen <span class="f">veste-<span class="pr">se</span></span> em dois minutos.</div>
+  </div>
+  <div class="ask">O pronome está antes ou depois do verbo? E o que há entre os dois?</div>
+</section>
+
+<!-- 11 observe 2 -->
+<section class="slide">
+  <span class="pill">Observe</span>
+  <h2>E aqui? O pronome mudou de lugar!</h2>
+  <div class="exs">
+    <div class="ex"><span class="who">A história</span>A avó <span class="im">não</span> <span class="f"><span class="pr">se</span> levanta</span> às seis.</div>
+    <div class="ex"><span class="who">Sr. Joaquim</span>A senhora <span class="im">nunca</span> <span class="f"><span class="pr">se</span> levanta</span> depois das seis!</div>
+    <div class="ex"><span class="who">A cliente</span><span class="im">Também</span> <span class="f"><span class="pr">se</span> levanta</span> cedo?</div>
+    <div class="ex"><span class="who">Carmen</span>Eu <span class="im">já</span> <span class="im">não</span> <span class="f"><span class="pr">me</span> atraso</span>.</div>
+  </div>
+  <div class="ask">Olhe para a palavra a vermelho. O que faz ao pronome?</div>
+</section>
+
+<!-- 12 descubra -->
+<section class="slide">
+  <span class="pill">Descubra a regra</span>
+  <h2>Complete: «antes» ou «depois»?</h2>
+  <p class="small" style="margin:0 0 10px">Diga a resposta e toque na linha para confirmar.</p>
+  <div class="exs">
+    <div class="ex">1. Normalmente, o pronome vai <span class="gap">depois</span> do verbo, com hífen: <span class="f">levanto-me</span>.</div>
+    <div class="ex">2. Com <span class="im">não</span>, <span class="im">nunca</span>, <span class="im">também</span>, <span class="im">já</span>, o pronome vai <span class="gap">antes</span> do verbo, sem hífen: <span class="f">não me levanto</span>.</div>
+  </div>
+</section>
+
+<!-- 13 regra -->
+<section class="slide">
+  <span class="pill">A regra</span>
+  <h2>As palavras-íman</h2>
+  <div class="rule">Há palavras que funcionam como um <b>íman</b>: puxam o pronome para <b>antes</b> do verbo.</div>
+  <div class="magnets" id="mgList"></div>
+  <p class="mid" style="margin-top:16px">Sem íman, o pronome fica no seu lugar: <span class="f">levanto-me</span>.<br>Com íman, salta para a frente: <span class="im">nunca</span> <span class="f">me levanto</span>.</p>
+</section>
+
+<!-- 14 laboratório -->
+<section class="slide" id="labSlide">
+  <span class="pill">Veja o íman a funcionar</span>
+  <h2>O laboratório dos ímanes</h2>
+  <div class="lab">
+    <div class="choices" id="labChoices"></div>
+    <div class="cap" id="labCap"></div>
+    <div class="stagewrap" id="stageWrap"><div class="stage" id="stage"></div></div>
+    <div class="why" id="labWhy"></div>
+    <div><button class="btn lite" id="labAgain" type="button">↻ Ver outra vez</button></div>
+  </div>
+</section>
+
+<!-- 15 conjugação -->
+<section class="slide">
+  <span class="pill">Observe</span>
+  <h2>Como levantar-se</h2>
+  <div class="scene" style="align-items:start">
+    <div class="conj" id="conj">
+      <span class="pn">eu</span><span>levanto-<span class="pr">me</span></span>
+      <span class="pn">tu</span><span>levantas-<span class="pr">te</span></span>
+      <span class="pn">ele, ela</span><span>levanta-<span class="pr">se</span></span>
+      <span class="pn">nós</span><span id="nos">levantamos<span class="pr" style="display:none">-nos</span></span>
+      <span class="pn">eles, elas</span><span>levantam-<span class="pr">se</span></span>
+    </div>
+    <div>
+      <div class="ask" style="margin-top:0">Com «nós», o que acontece ao verbo? Diga antes do clique.</div>
+      <p style="margin-top:12px"><button class="btn" id="nosBtn" type="button">Ver o que acontece</button></p>
+      <p class="mid step" id="nosWhy">O <b>-s</b> cai: <span class="f">levantamo-nos</span>.</p>
+      <p class="small" style="margin-top:14px">Outros verbos da história com o mesmo modelo: <span class="f">deitar-se</span> · <span class="f">atrasar-se</span> · <span class="f">pentear-se</span> · <span class="f">vestir-se</span> (eu <span class="f">visto-me</span>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 espanhol -->
+<section class="slide">
+  <span class="pill">Para hispanofalantes</span>
+  <h2>Igual ou diferente do espanhol?</h2>
+  <div class="cmp">
+    <span></span><span class="h">ES</span><span class="h">PT</span>
+    <span class="eq">1</span><span class="es">Me levanto a las seis.</span><span>Levanto-<span class="pr">me</span> às seis.</span>
+    <span class="eq">2</span><span class="es">¿Te levantas temprano?</span><span>Levantas-<span class="pr">te</span> cedo?</span>
+    <span class="eq">3</span><span class="es">No me levanto.</span><span><span class="im">Não</span> <span class="pr">me</span> levanto.</span>
+    <span class="eq">4</span><span class="es">¿A qué hora te levantas?</span><span><span class="im">A que horas</span> <span class="pr">te</span> levantas?</span>
+  </div>
+  <div class="ask">Em que frases o português é igual ao espanhol? Porquê?</div>
+  <p class="mid step">Só com íman (3 e 4). Sem íman, o português põe o pronome depois do verbo, também no início da frase e nas perguntas sem palavra interrogativa.</p>
+</section>
+
+<!-- 17 prática 1: chat -->
+<section class="slide">
+  <span class="pill">Prática 1 · Segunda-feira, 22h00</span>
+  <h2>As mensagens do prédio</h2>
+  <p class="small" style="margin:0 0 8px">Os vizinhos falam no grupo do prédio. Toque na forma certa.</p>
+  <div class="chat" id="chat"></div>
+  <div class="score" id="chatScore"></div>
+</section>
+
+<!-- 18 prática 2: bilhete -->
+<section class="slide">
+  <span class="pill">Prática 2 · Terça-feira de manhã</span>
+  <h2>O bilhete da avó no elevador</h2>
+  <p class="small" style="margin:0 0 4px">Escreva o verbo com o pronome no lugar certo. O primeiro está feito.</p>
+  <div class="keys" id="keys"></div>
+  <div class="doc" id="bilhete"></div>
+  <p><button class="btn" id="bilCheck" type="button">Confirmar</button></p>
+  <div class="score" id="bilScore"></div>
+</section>
+
+<!-- 19 pares -->
+<section class="slide">
+  <span class="pill">Agora em pares</span>
+  <h2>É mais Sr. Joaquim ou mais Leonor?</h2>
+  <p class="mid txt">Pergunte ao seu colega a que horas se levanta e se deita, se se atrasa e se precisa de despertador. No fim, decida: é madrugador como o Sr. Joaquim ou uma pessoa da noite como a Leonor?</p>
+  <div class="model"><span class="k">Modelo</span><br>A: A que horas se deita durante a semana?<br>B: Deito-me à meia-noite. Mas ao sábado nunca me deito antes das duas!<br>A: E atrasa-se muitas vezes?<br>B: Não, não me atraso: tenho um despertador como o da avó Rosa!<br>A: Então é mais Sr. Joaquim!</div>
+</section>
+
+<!-- 20 fim -->
+<section class="slide dark">
+  <span class="pill">Departamento de Português · EOI de Móstoles</span>
+  <div class="cover">
+    <div>
+      <div class="tag" style="color:#F2C86B">A história continua…</div>
+      <h1 style="font-size:clamp(34px,4.6vw,64px)">O que faz o Sr. Joaquim para nunca se atrasar?</h1>
+      <p class="mid" style="opacity:.9">A Carmen quer saber o segredo dele.</p>
+    </div>
+    <div data-svg="s7"></div>
+  </div>
+</section>
+
+<div id="duv" role="dialog" aria-label="Dúvidas">
+  <div class="pan">
+    <input id="duvq" type="search" placeholder="Procurar uma palavra (ex.: me levanto, nós, pergunta)…">
+    <div id="duvList"></div>
+    <div class="bot"><span>Outra dúvida? Escreva no fórum da turma.</span><button class="btn" id="duvClose" type="button">Fechar</button></div>
+  </div>
+</div>
+
+<div class="foot">
+  <span class="brand">Departamento de Português · Escola Oficial de Idiomas de Móstoles</span>
+  <div class="nav">
+    <button id="duvBtn" type="button">Dúvidas</button>
+    <button id="snd" type="button" aria-label="Som">🔇</button>
+    <button id="prev" type="button" aria-label="Anterior">◀</button>
+    <span id="count"></span>
+    <button id="next" type="button" aria-label="Seguinte">▶</button>
+  </div>
+</div>
+
+<script>
+(function(){
+/* ---------- som ---------- */
+let AC=null, soundOn=false;
+function tone(f,d,type,vol){ if(!soundOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(vol||.12,AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d);}catch(e){} }
+const toc=()=>tone(520,.08,'triangle',.15), zas=()=>{tone(880,.12,'sawtooth',.05);setTimeout(()=>tone(440,.15,'sawtooth',.04),60)}, ding=()=>{tone(1046,.35,'sine',.12);setTimeout(()=>tone(1568,.4,'sine',.08),120)}, bad=()=>tone(180,.2,'square',.05);
+document.getElementById('snd').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇'};
+
+/* ---------- desenhos ---------- */
+const SK='#F3CDA9', SK2='#E6B38D';
+function head(kind,ex){
+  ex=ex||'happy'; let s='';
+  const skin = kind==='j'?SK2:SK;
+  // cabelo de trás
+  if(kind==='c') s+=`<path d="M-31,-178 Q-34,-128 -26,-118 L26,-118 Q34,-128 31,-178 Z" fill="#6B3E26"/>`;
+  if(kind==='l') s+=`<path d="M-30,-180 Q-33,-148 -26,-140 L26,-140 Q33,-148 30,-180 Z" fill="#1E1E24"/>`;
+  if(kind==='a') s+=`<circle cx="0" cy="-205" r="12" fill="#F4F4F2" stroke="#BDBDBD" stroke-width="2"/>`;
+  s+=`<circle cx="0" cy="-170" r="26" fill="${skin}"/>`;
+  // cabelo da frente
+  if(kind==='c') s+=`<path d="M-27,-178 Q-26,-200 0,-199 Q26,-200 27,-178 Q14,-186 0,-180 Q-14,-186 -27,-178 Z" fill="#6B3E26"/><path d="M-26,-180 Q-10,-190 6,-182 L4,-178 Q-10,-184 -24,-175Z" fill="#7A4A2E"/>`;
+  if(kind==='l') s+=`<path d="M-28,-172 Q-30,-200 2,-199 Q30,-198 28,-170 Q20,-186 -4,-186 Q-18,-186 -28,-172Z" fill="#1E1E24"/>`;
+  if(kind==='a') s+=`<path d="M-27,-172 Q-27,-198 0,-198 Q27,-198 27,-172 Q18,-188 0,-188 Q-18,-188 -27,-172Z" fill="#F4F4F2" stroke="#C8C8C8" stroke-width="1.5"/>`;
+  if(kind==='j') s+=`<path d="M-26,-168 Q-28,-182 -20,-186 L-18,-166Z M26,-168 Q28,-182 20,-186 L18,-166Z" fill="#B9B4AA"/><path d="M-22,-188 Q0,-202 22,-188 L24,-222 Q0,-236 -24,-222Z" fill="#fff" stroke="#D9D2C3" stroke-width="2"/><ellipse cx="0" cy="-222" rx="26" ry="10" fill="#fff" stroke="#D9D2C3" stroke-width="2"/>`;
+  // olhos
+  if(ex==='sleep') s+=`<path d="M-14,-170 q5,4 10,0 M4,-170 q5,4 10,0" stroke="#3b2a20" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  else s+=`<circle cx="-9" cy="-171" r="3.2" fill="#3b2a20"/><circle cx="9" cy="-171" r="3.2" fill="#3b2a20"/>`;
+  if(ex==='angry') s+=`<path d="M-15,-181 L-4,-177 M15,-181 L4,-177" stroke="#3b2a20" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(ex==='surp') s+=`<path d="M-14,-182 q5,-4 10,0 M4,-182 q5,-4 10,0" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(kind==='a') s+=`<circle cx="-9" cy="-171" r="8" fill="none" stroke="#2b2b2b" stroke-width="2.4"/><circle cx="9" cy="-171" r="8" fill="none" stroke="#2b2b2b" stroke-width="2.4"/><path d="M-1,-171 h2" stroke="#2b2b2b" stroke-width="2.4"/>`;
+  // bochechas
+  s+=`<circle cx="-15" cy="-161" r="4.5" fill="#F29C9C" opacity="${kind==='c'?.75:.4}"/><circle cx="15" cy="-161" r="4.5" fill="#F29C9C" opacity="${kind==='c'?.75:.4}"/>`;
+  // bigode
+  if(kind==='j') s+=`<path d="M-12,-158 Q-6,-163 0,-159 Q6,-163 12,-158 Q6,-154 0,-157 Q-6,-154 -12,-158Z" fill="#9C968C"/>`;
+  // boca
+  if(ex==='happy') s+=`<path d="M-8,-156 Q0,-149 8,-156" stroke="#8a3b2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(ex==='angry') s+=`<path d="M-7,-153 Q0,-158 7,-153" stroke="#8a3b2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(ex==='surp') s+=`<ellipse cx="0" cy="-154" rx="4.5" ry="6" fill="#8a3b2e"/>`;
+  if(ex==='sleep') s+=`<path d="M-4,-155 h8" stroke="#8a3b2e" stroke-width="2.2" stroke-linecap="round"/>`;
+  return s;
+}
+// figura de pé: pés no chão (y=0)
+function person(kind,o){
+  o=o||{}; const top=o.top||'#2E5C8A', bot=o.bot||'#33415C', shoe=o.shoe||'#4a3a2e';
+  let s='';
+  const legL = o.run?`<path d="M-12,-72 L-26,-30 L-20,-2" stroke="${bot}" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<rect x="-19" y="-74" width="15" height="70" rx="7" fill="${bot}"/>`;
+  const legR = o.run?`<path d="M10,-72 L20,-36 L34,-14" stroke="${bot}" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<rect x="4" y="-74" width="15" height="70" rx="7" fill="${bot}"/>`;
+  if(o.skirt){ s+=`<rect x="-16" y="-60" width="12" height="56" rx="6" fill="${SK}"/><rect x="4" y="-60" width="12" height="56" rx="6" fill="${SK}"/>`; }
+  else s+=legL+legR;
+  s+= o.run?`<ellipse cx="-16" cy="-2" rx="13" ry="6" fill="${shoe}"/><ellipse cx="40" cy="-14" rx="13" ry="6" fill="${shoe}" transform="rotate(-25 40 -14)"/>`:`<ellipse cx="-13" cy="-3" rx="13" ry="6" fill="${shoe}"/><ellipse cx="13" cy="-3" rx="13" ry="6" fill="${shoe}"/>`;
+  // braços
+  const arm=(side)=>{const x=side*30; if(o.arms==='up') return `<path d="M${side*24},-132 L${side*44},-160 L${side*48},-190" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${side*48}" cy="-192" r="7" fill="${kind==='j'?SK2:SK}"/>`;
+    if(o.arms==='hold'&&side===1) return `<path d="M24,-130 L40,-100 L58,-112" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="-113" r="7" fill="${kind==='j'?SK2:SK}"/>`;
+    if(o.run) return `<path d="M${side*24},-130 L${side*40},${side>0?-104:-112} L${side*30},${side>0?-84:-130}" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `<path d="M${side*24},-132 Q${side*36},-104 ${side*30},-76" stroke="${top}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="${side*30}" cy="-72" r="7" fill="${kind==='j'?SK2:SK}"/>`;};
+  s+=arm(-1)+arm(1);
+  // tronco
+  if(o.skirt) s+=`<path d="M-24,-140 Q0,-148 24,-140 L34,-56 L-34,-56Z" fill="${top}"/><path d="M-30,-92 L30,-92 L36,-56 L-36,-56Z" fill="${o.skirt}"/>`;
+  else s+=`<path d="M-24,-140 Q0,-148 24,-140 L28,-70 L-28,-70Z" fill="${top}"/>`;
+  if(o.apron) s+=`<path d="M-16,-128 L16,-128 L22,-62 L-22,-62Z" fill="#fff" opacity=".95"/>`;
+  if(o.scarf) s+=`<path d="M-20,-146 Q0,-136 20,-146 L18,-136 Q0,-128 -18,-136Z" fill="${o.scarf}"/><path d="M8,-136 L14,-108 L4,-108 Z" fill="${o.scarf}"/>`;
+  if(o.brooch) s+=`<circle cx="-12" cy="-128" r="5" fill="#E07BA0" stroke="#BE5078" stroke-width="2"/>`;
+  if(o.badge) s+=`<rect x="8" y="-130" width="12" height="9" rx="2" fill="#fff"/><path d="M14,-129 v7 M10.5,-125.5 h7" stroke="#2F7A6E" stroke-width="2"/>`;
+  s+=`<rect x="-7" y="-150" width="14" height="10" fill="${kind==='j'?SK2:SK}"/>`;
+  s+=head(kind,o.ex);
+  return `<g transform="translate(${o.x||0},${o.y||0}) scale(${o.s||1})">${s}</g>`;
+}
+// roupa deste material
+const C_NIGHT={top:'#5B7FB0',bot:'#3F5E8C',shoe:'#C48A12',scarf:null}; // pijama azul, pantufas mostarda
+const C_DAY={top:'#33415C',bot:'#33415C',shoe:'#5a4030',scarf:'#C48A12'}; // blazer e calças, lenço mostarda
+const A_NIGHT={top:'#E7A3BD',bot:'#E7A3BD',skirt:'#D98AA9',shoe:'#BE5078',brooch:false}; // roupão cor-de-rosa
+const L_W={top:'#7CC3B5',bot:'#7CC3B5',shoe:'#F4F4F2',badge:true}; // farda verde-água
+const L_HOME={top:'#2F7A6E',bot:'#3B3B4A',shoe:'#3B3B4A'};
+const J={top:'#9A7B5B',bot:'#5C4A38',shoe:'#3b2a20',apron:true};
+function svg(w,h,inner){return `<svg class="ill" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`}
+function clock(x,y,s,loud){ // despertador antigo
+  let r=`<g transform="translate(${x},${y}) scale(${s||1})"><circle cx="-26" cy="-58" r="14" fill="#C9A227"/><circle cx="26" cy="-58" r="14" fill="#C9A227"/><path d="M-30,12 L-40,30 M30,12 L40,30" stroke="#8a6d10" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="-10" r="44" fill="#C0504D"/><circle cx="0" cy="-10" r="34" fill="#FFFDF5"/><path d="M0,-10 L0,-32 M0,-10 L16,-2" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>`;
+  if(loud) r+=`<path d="M-62,-70 q-12,-12 -4,-30 M-76,-58 q-20,-20 -6,-46 M62,-70 q12,-12 4,-30 M76,-58 q20,-20 6,-46" stroke="#C0504D" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  return r+'</g>';
+}
+function lightclock(x,y,on){return `<g transform="translate(${x},${y})">${on?'<circle cx="0" cy="-24" r="58" fill="#FFE9A8" opacity=".55"/>':''}<rect x="-30" y="-10" width="60" height="12" rx="6" fill="#E9E2D3"/><circle cx="0" cy="-24" r="26" fill="${on?'#FFD66B':'#F6F1E4'}" stroke="#D9CBA8" stroke-width="3"/></g>`}
+function windowNight(x,y,w,h,lit){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${lit?'#FFD66B':'#24395A'}" stroke="#E9E2D3" stroke-width="5"/><path d="M${x+w/2},${y} v${h}" stroke="#E9E2D3" stroke-width="4"/>`}
+function building(x,y,night,litMap){ // prédio antigo de 5 andares + r/c
+  litMap=litMap||{}; let s=`<g transform="translate(${x},${y})"><rect x="0" y="0" width="230" height="420" fill="${night?'#3C5A80':'#7FA6CC'}"/>`;
+  // azulejos
+  for(let r=0;r<21;r++)for(let c=0;c<12;c++) s+=`<rect x="${c*19+2}" y="${r*20+2}" width="15" height="16" rx="2" fill="${night?'#46689A':'#9DBFE0'}" opacity=".5"/>`;
+  s+=`<rect x="-8" y="-14" width="246" height="18" fill="#E9E2D3"/>`;
+  for(let f=0;f<5;f++){const yy=20+f*66; for(let c=0;c<3;c++){ s+=windowNight(22+c*70,yy,46,46,litMap[(5-f)+'-'+c]); } s+=`<rect x="10" y="${yy+50}" width="210" height="6" fill="#E9E2D3"/>`;}
+  s+=`<rect x="0" y="352" width="230" height="68" fill="#E9E2D3"/><rect x="92" y="362" width="46" height="58" rx="20" fill="#2F7A6E"/>${windowNight(22,368,46,40,litMap['0-0'])}${windowNight(162,368,46,40,litMap['0-2'])}`;
+  return s+'</g>';
+}
+function bed(x,y,w,kind,ex,blanket){return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="${w}" height="70" rx="12" fill="#A97C50"/><rect x="0" y="-60" width="22" height="130" rx="8" fill="#8C6239"/><rect x="18" y="-26" width="70" height="34" rx="16" fill="#fff"/><g transform="translate(58,-6) rotate(-80) scale(.85) translate(0,170)">${head(kind,ex)}</g><path d="M78,-20 Q${w/2},-36 ${w-6},-18 L${w-6},14 L78,14Z" fill="${blanket}"/></g>`}
+function moon(x,y){return `<circle cx="${x}" cy="${y}" r="26" fill="#FFF3C4"/><circle cx="${x+12}" cy="${y-8}" r="24" fill="#24395A"/>`}
+function stars(n,w,h){let s='';for(let i=0;i<n;i++){const xx=(i*137)%w, yy=(i*71)%h;s+=`<circle cx="${xx}" cy="${yy}" r="${i%3?1.6:2.4}" fill="#FFF3C4" opacity=".8"/>`}return s}
+function zz(x,y){return `<text x="${x}" y="${y}" font-family="Fraunces,serif" font-weight="800" font-size="34" fill="#7FA6CC">z</text><text x="${x+22}" y="${y-22}" font-family="Fraunces,serif" font-weight="800" font-size="26" fill="#7FA6CC">z</text><text x="${x+40}" y="${y-40}" font-family="Fraunces,serif" font-weight="800" font-size="20" fill="#7FA6CC">z</text>`}
+function bubble(x,y,t,col){return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="${t.length*14+30}" height="46" rx="16" fill="#fff" stroke="${col}" stroke-width="3"/><text x="15" y="31" font-family="Nunito,sans-serif" font-weight="800" font-size="23" fill="${col}">${t}</text></g>`}
+function portrait(kind,o){return `<svg viewBox="-75 -245 150 250" xmlns="http://www.w3.org/2000/svg">${person(kind,o)}</svg>`}
+function faceSvg(kind){return `<svg viewBox="${kind==='j'?'-42 -238 84 92':'-34 -212 68 68'}" xmlns="http://www.w3.org/2000/svg"><rect x="-40" y="-240" width="80" height="100" fill="#FBF6EC"/>${head(kind,'happy')}</svg>`}
+
+const SVG={
+ cover: ()=>svg(800,520,`<rect width="800" height="520" fill="#24395A"/>${stars(40,800,260)}${moon(690,80)}${building(60,100,true,{'1-1':true})}<rect x="0" y="500" width="800" height="20" fill="#1A2C47"/>${clock(560,300,1.6,true)}<text x="520" y="460" font-family="Fraunces,serif" font-size="44" font-weight="800" fill="#FFD66B">6h00</text>`),
+ pc: ()=>portrait('c',C_DAY), pa: ()=>portrait('a',{top:'#7FB3A8',bot:'#5E6B85',skirt:'#5E6B85',shoe:'#7a5a3a',brooch:true}),
+ pl: ()=>portrait('l',L_W), pj: ()=>portrait('j',J),
+ s1: ()=>svg(800,520,`<rect width="800" height="520" fill="#F6EFE2"/><rect x="0" y="420" width="800" height="100" fill="#D9C7A6"/><rect x="560" y="70" width="170" height="350" rx="6" fill="#8C6239"/><rect x="574" y="84" width="142" height="322" rx="4" fill="#24395A"/>${stars(14,140,300).replace(/cx="(\d+)" cy="(\d+)"/g,(m,a,b)=>`cx="${+a+574}" cy="${+b+90}"`)}<rect x="60" y="90" width="150" height="110" rx="8" fill="#fff" stroke="#C9B48E" stroke-width="6"/><circle cx="135" cy="140" r="30" fill="#F1D9E0"/>${clock(380,150,.9,false)}${person('l',Object.assign({x:620,y:470,s:1.05,ex:'angry'},L_W))}${person('a',Object.assign({x:200,y:470,s:1,ex:'surp'},A_NIGHT))}${person('c',Object.assign({x:400,y:470,s:1.05,ex:'happy'},C_NIGHT))}`),
+ s2: ()=>svg(800,520,`<rect width="800" height="520" fill="#EAF1F6"/><rect x="0" y="300" width="800" height="220" fill="#DCCFB6"/><rect x="40" y="280" width="420" height="160" rx="10" fill="#fff" stroke="#C9B48E" stroke-width="4"/><rect x="60" y="300" width="180" height="56" rx="8" fill="#F1E8D8" stroke="#C9B48E" stroke-width="3"/><rect x="60" y="300" width="180" height="56" rx="8" fill="#F1E8D8"/><rect x="60" y="370" width="180" height="56" rx="8" fill="#F1E8D8" stroke="#C9B48E" stroke-width="3"/><rect x="260" y="300" width="180" height="126" rx="8" fill="#F1E8D8" stroke="#C9B48E" stroke-width="3"/><circle cx="150" cy="328" r="5" fill="#8C6239"/><circle cx="150" cy="398" r="5" fill="#8C6239"/><path d="M50,300 L60,250 L250,250 L240,300Z" fill="#E9DDC4" stroke="#C9B48E" stroke-width="3"/><rect x="520" y="60" width="230" height="150" rx="8" fill="#fff" stroke="#C9B48E" stroke-width="5"/>${moon(640,130)}${person('c',Object.assign({x:330,y:500,s:1.1,ex:'happy',arms:'hold'},C_NIGHT))}${clock(398,372,.42,false)}${person('l',Object.assign({x:560,y:500,s:1.05,ex:'happy'},L_W))}<g transform="translate(700,330)"><rect x="-26" y="0" width="52" height="88" rx="10" fill="#2b2b2b"/><rect x="-20" y="8" width="40" height="66" rx="4" fill="#3A4A60"/><rect x="-12" y="34" width="24" height="12" rx="2" fill="none" stroke="#C0504D" stroke-width="3"/><rect x="-11" y="36" width="4" height="8" fill="#C0504D"/><text x="-26" y="-10" font-family="Nunito" font-weight="800" font-size="22" fill="#C0504D">2%</text></g>`),
+ s3: ()=>svg(800,520,`<rect width="800" height="520" fill="#24395A"/>${stars(30,800,200)}${moon(120,80)}${building(285,90,true,{'1-0':true,'1-1':true,'1-2':true})}<rect x="0" y="505" width="800" height="15" fill="#1A2C47"/>${zz(340,250)}${zz(470,180)}<g transform="translate(600,420)"><rect x="0" y="-36" width="150" height="70" rx="14" fill="#FFF3C4"/><text x="18" y="12" font-family="Fraunces,serif" font-weight="800" font-size="40" fill="#1F3A5F">7h00</text></g><text x="30" y="300" font-family="Nunito" font-weight="800" font-size="21" fill="#FFD66B">1.º andar:</text><text x="30" y="326" font-family="Nunito" font-weight="800" font-size="21" fill="#FFD66B">o Sr. Joaquim</text><text x="30" y="352" font-family="Nunito" font-weight="800" font-size="21" fill="#FFD66B">já está acordado</text>`),
+ s4: ()=>svg(800,520,`<rect width="800" height="520" fill="#EFE6D5"/><rect x="0" y="430" width="800" height="90" fill="#B99B74"/><rect x="380" y="60" width="210" height="370" rx="6" fill="#2F7A6E"/><circle cx="560" cy="250" r="8" fill="#E9C46A"/><rect x="420" y="100" width="130" height="60" rx="6" fill="#3B8A7D"/><text x="438" y="138" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#fff">Rosa Silva</text><rect x="610" y="190" width="40" height="40" rx="8" fill="#fff" stroke="#999" stroke-width="3"/><circle cx="630" cy="210" r="9" fill="#C0504D"/><path d="M660,190 q14,-10 6,-28 M670,206 q24,-10 16,-40" stroke="#C0504D" stroke-width="4" fill="none" stroke-linecap="round"/>${person('j',Object.assign({x:220,y:480,s:1.2,ex:'surp',arms:'hold'},J))}<g transform="translate(278,346)"><ellipse cx="0" cy="0" rx="40" ry="16" fill="#C98B3E"/><path d="M-26,-4 q8,-10 14,0 M-6,-6 q8,-10 14,0 M14,-4 q8,-10 14,0" stroke="#8C5A22" stroke-width="3" fill="none"/></g>${bubble(40,40,'Dona Rosa?!', '#7A5A3A')}<g transform="translate(700,80)"><circle cx="0" cy="0" r="54" fill="#fff" stroke="#1F3A5F" stroke-width="6"/><path d="M0,0 L0,40 M0,0 L-28,8" stroke="#1F3A5F" stroke-width="6" stroke-linecap="round"/><text x="-34" y="92" font-family="Nunito" font-weight="800" font-size="26" fill="#1F3A5F">8h30</text></g>`),
+ s5: ()=>{let st='';for(let i=0;i<8;i++){st+=`<rect x="${80+i*70}" y="${140+i*42}" width="${560-i*70}" height="42" fill="${i%2?'#D9C7A6':'#E6D7BA'}"/>`}
+   return svg(800,520,`<rect width="800" height="520" fill="#F3EBDD"/>${st}<path d="M80,140 L640,476" stroke="#8C6239" stroke-width="8"/><rect x="640" y="40" width="120" height="300" rx="8" fill="#B6B0A3"/><rect x="652" y="56" width="96" height="268" rx="4" fill="#8E887B"/><text x="660" y="200" font-family="Nunito" font-weight="800" font-size="20" fill="#fff">elevador</text><text x="682" y="232" font-family="Nunito" font-weight="800" font-size="34" fill="#fff">🐌</text>${person('c',Object.assign({x:330,y:330,s:1.1,ex:'surp',run:true},C_DAY))}<g transform="translate(380,232) rotate(-20)"><rect x="-26" y="-8" width="52" height="18" rx="9" fill="#D19A55"/><circle cx="-8" cy="0" r="3.5" fill="#A0432F"/><circle cx="8" cy="2" r="3.5" fill="#A0432F"/></g><g fill="#fff" opacity=".9"><circle cx="372" cy="160" r="5"/><circle cx="360" cy="180" r="3"/><circle cx="384" cy="186" r="4"/></g><g transform="translate(90,70)"><circle cx="0" cy="0" r="44" fill="#fff" stroke="#C0504D" stroke-width="6"/><path d="M0,0 L3,33 M0,0 L-23,-6" stroke="#C0504D" stroke-width="6" stroke-linecap="round"/><text x="56" y="12" font-family="Nunito" font-weight="800" font-size="26" fill="#C0504D">9h29!</text></g>`)},
+ s6: ()=>svg(800,520,`<rect width="800" height="520" fill="#FCEFD9"/><rect x="0" y="400" width="800" height="120" fill="#D9C7A6"/><rect x="80" y="330" width="640" height="26" rx="8" fill="#A97C50"/><rect x="110" y="356" width="14" height="80" fill="#8C6239"/><rect x="676" y="356" width="14" height="80" fill="#8C6239"/><rect x="560" y="60" width="180" height="120" rx="6" fill="#24395A" stroke="#fff" stroke-width="6"/>${moon(660,110)}${lightclock(470,326,true)}<rect x="530" y="290" width="70" height="40" rx="4" fill="#F1E8D8" stroke="#C9B48E" stroke-width="3"/><path d="M530,300 L565,312 L600,300" stroke="#C9B48E" stroke-width="3" fill="none"/>${person('a',Object.assign({x:150,y:470,s:1.05,ex:'surp'},{top:'#7FB3A8',bot:'#5E6B85',skirt:'#5E6B85',shoe:'#7a5a3a',brooch:true}))}${person('c',Object.assign({x:310,y:470,s:1.05,ex:'happy'},C_DAY))}${person('l',Object.assign({x:670,y:470,s:1.05,ex:'happy'},L_HOME))}`),
+ s7: ()=>svg(800,520,`<rect width="800" height="520" fill="#F7E7C6"/><rect x="0" y="380" width="800" height="140" fill="#C9A67A"/><rect x="60" y="90" width="680" height="60" rx="10" fill="#7A5A3A"/><text x="250" y="132" font-family="Fraunces,serif" font-weight="800" font-size="36" fill="#FFF3C4">Padaria do Joaquim</text><rect x="80" y="300" width="300" height="90" rx="10" fill="#fff" stroke="#C9B48E" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${115+i*55}" cy="332" rx="22" ry="12" fill="#C98B3E"/>`).join('')}${person('j',Object.assign({x:520,y:470,s:1.15,ex:'happy'},J))}${person('c',Object.assign({x:680,y:470,s:1.05,ex:'surp'},C_DAY))}${bubble(140,190,'O segredo? Fácil!', '#7A5A3A')}`)
+};
+document.querySelectorAll('.say,.nar,.msg,.doc,.model,.card p,.qt').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(/[A-Za-zÀ-ú]+-(me|te|se|nos|lhe|a|o)(?![A-Za-zÀ-ú])/.test(n.nodeValue)){const sp=document.createElement('span');sp.innerHTML=n.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/([A-Za-zÀ-ú]+-(?:me|te|se|nos|lhe|a|o))(?![A-Za-zÀ-ú])/g,'<span style="white-space:nowrap">$1</span>');n.replaceWith(...sp.childNodes)}})});
+document.querySelectorAll('[data-svg]').forEach(el=>{el.innerHTML=SVG[el.dataset.svg]()});
+
+/* ---------- navegação ---------- */
+const slides=[...document.querySelectorAll('.slide')]; let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i)); slides.forEach((s,j)=>s.classList.toggle('on',j===cur)); document.getElementById('count').textContent=(cur+1)+' / '+slides.length; if(slides[cur].id==='labSlide') runLab(); }
+function stepOrNext(){ const s=slides[cur]; const hidden=s.querySelector('.step:not(.shown)'); if(hidden){hidden.classList.add('shown'); toc(); return;} show(cur+1); }
+document.getElementById('next').onclick=stepOrNext;
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stepOrNext()} if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)} });
+
+/* ecrã completo */
+const fsb=document.getElementById('fs');
+fsb.onclick=()=>{const d=document; if(!d.fullscreenEnabled&&!d.webkitFullscreenEnabled){window.open(location.href,'_blank');return;}
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)} else {const r=d.documentElement;(r.requestFullscreen||r.webkitRequestFullscreen).call(r)}};
+document.addEventListener('fullscreenchange',()=>{fsb.querySelector('.t').textContent=document.fullscreenElement?'Sair do ecrã completo':'Ecrã completo'});
+
+/* lacunas da regra */
+document.querySelectorAll('.gap').forEach(g=>g.onclick=()=>{g.classList.add('open');ding()});
+
+/* ---------- quem é ---------- */
+const QUEM=[
+ ['Esconde o despertador numa gaveta.','c'],
+ ['Levanta-se sempre às quatro da manhã.','j'],
+ ['Esta semana deita-se às duas da manhã.','l'],
+ ['Pela primeira vez, não se levanta às seis.','a'],
+ ['Desce a escada a correr, com farinha no casaco.','c'],
+ ['Encontra a solução: um despertador sem barulho.','l']];
+const qq=document.getElementById('quem'); let qok=0,qdone=0;
+QUEM.forEach(([t,k])=>{const r=document.createElement('div');r.className='qrow';r.innerHTML=`<span class="qt">${t}</span><span class="faces"></span>`;
+  const fc=r.querySelector('.faces'); let done=false;
+  ['c','a','l','j'].forEach(f=>{const b=document.createElement('button');b.className='face';b.type='button';b.setAttribute('aria-label',{c:'Carmen',a:'Avó Rosa',l:'Leonor',j:'Sr. Joaquim'}[f]);b.innerHTML=faceSvg(f);
+    b.onclick=()=>{if(done) return; if(f===k){b.classList.add('ok');ding(); done=true; qdone++; if(!r.dataset.miss) qok++; document.getElementById('quemScore').textContent=qdone===QUEM.length?`Certas à primeira: ${qok} de ${QUEM.length}`:'';} else {b.classList.add('no');bad(); r.dataset.miss=1;}};
+    fc.appendChild(b)}); qq.appendChild(r)});
+
+/* ---------- palavras-íman ---------- */
+const MAG=['não','nunca','ninguém','também','já','só','quem?','onde?','quando?','a que horas?'];
+const magIcon='<svg viewBox="0 0 24 24"><path d="M5 3h4v9a3 3 0 0 0 6 0V3h4v9a7 7 0 0 1-14 0Z" fill="#fff"/><path d="M5 3h4v3H5zM15 3h4v3h-4z" fill="#F2C86B"/></svg>';
+document.getElementById('mgList').innerHTML=MAG.map(m=>`<span class="mg">${magIcon}${m}</span>`).join('');
+
+/* ---------- laboratório ---------- */
+// exemplos novos (não são os dos exercícios)
+const LAB=[
+ {lab:'1 · O Sr. Joaquim',w:[['O Sr. Joaquim','s'],['levanta','v'],['às quatro.','x']],m:-1,p:'se',why:'«O Sr. Joaquim» é o sujeito. O sujeito não é íman: o pronome fica depois do verbo, com hífen.'},
+ {lab:'2 · A Leonor',w:[['A Leonor','s'],['não','m'],['deita','v'],['antes das duas.','x']],m:1,p:'se',why:'«Não» é um íman: puxa o pronome para antes do verbo. Sem hífen.'},
+ {lab:'3 · Uma pergunta',w:[['Quem','m'],['levanta','v'],['primeiro no prédio?','x']],m:0,p:'se',why:'As palavras de pergunta (quem, onde, a que horas…) são ímanes.'},
+ {lab:'4 · Amanhã…',w:[['Amanhã','x'],['ninguém','m'],['atrasa','v'],['no prédio!','x']],m:1,p:'se',why:'«Ninguém» é um íman. «Amanhã» não é: o íman é a palavra mesmo antes do verbo.'},
+ {lab:'5 · Eu também…',w:[['Eu','s'],['também','m'],['deito','v'],['tarde.','x']],m:1,p:'me',why:'«Eu» não é íman, mas «também» é: o pronome salta para antes do verbo.'},
+ {lab:'6 · Uma pergunta à avó',w:[['Deitas','v'],['cedo, avó?','x']],m:-1,p:'te',why:'Pergunta sem palavra de pergunta: não há íman. O pronome fica depois do verbo.'}
+];
+const ch=document.getElementById('labChoices'), stage=document.getElementById('stage'), wrap=document.getElementById('stageWrap'), cap=document.getElementById('labCap'), why=document.getElementById('labWhy');
+let labIdx=0, timers=[];
+LAB.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.lab;b.onclick=()=>{labIdx=i;runLab()};ch.appendChild(b)});
+document.getElementById('labAgain').onclick=()=>runLab();
+const T=(f,ms)=>timers.push(setTimeout(f,ms));
+function runLab(){
+  timers.forEach(clearTimeout); timers=[]; [...ch.children].forEach((b,i)=>b.classList.toggle('sel',i===labIdx));
+  const x=LAB[labIdx]; stage.innerHTML=''; wrap.querySelectorAll('.flyer,.field').forEach(e=>e.remove()); cap.textContent=''; why.textContent='';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const blocks=x.w.map(([t,k])=>{const d=document.createElement('span');d.className='blk up '+k;d.textContent=t;stage.appendChild(d);return d});
+  const vi=x.w.findIndex(p=>p[1]==='v'), vb=blocks[vi];
+  // pronome no ar
+  const fly=document.createElement('span'); fly.className='blk p flyer hover'; fly.textContent=x.p; wrap.appendChild(fly);
+  const place=(el,left,top)=>{el.style.left=left+'px';el.style.top=top+'px'};
+  place(fly, wrap.clientWidth/2-30, 18);
+  cap.textContent='1. A frase e o pronome «'+x.p+'». Onde vai cair?';
+  blocks.forEach((b,j)=>T(()=>{b.classList.remove('up');toc()},300+j*350));
+  const t2=500+blocks.length*350;
+  T(()=>{ if(x.m>=0){ cap.textContent='2. Há um íman antes do verbo? Sim: «'+x.w[x.m][0]+'»!'; const mb=blocks[x.m]; mb.innerHTML='<span style="display:inline-block;width:.8em;height:.8em;vertical-align:-.05em;margin-right:.2em">'+magIcon+'</span>'+mb.textContent; mb.classList.add('on'); zas();
+        const wr=wrap.getBoundingClientRect(), r=mb.getBoundingClientRect();
+        for(let k=0;k<2;k++){const f=document.createElement('span');f.className='field';const sz=r.height*1.4;f.style.width=f.style.height=sz+'px';f.style.left=(r.left-wr.left+r.width/2-sz/2)+'px';f.style.top=(r.top-wr.top+r.height/2-sz/2)+'px';f.style.animationDelay=(k*.35)+'s';wrap.appendChild(f);requestAnimationFrame(()=>f.classList.add('go'));}
+      } else { cap.textContent='2. Há um íman antes do verbo? Não.'; vb.style.boxShadow='0 0 0 5px rgba(31,58,95,.2)'; } },t2);
+  T(()=>{
+    // criar o lugar do pronome
+    const slot=document.createElement('span'); slot.className='blk p slot'; slot.textContent=(x.m>=0?x.p:'-'+x.p);
+    if(x.m>=0) stage.insertBefore(slot,vb); else { stage.insertBefore(slot,vb.nextSibling); }
+    cap.textContent= x.m>=0 ? '3. O íman puxa o pronome para antes do verbo.' : '3. O pronome fica depois do verbo, com hífen.';
+    requestAnimationFrame(()=>{ slot.classList.remove('slot'); slot.style.maxWidth='4em'; if(x.m<0){vb.classList.add('join');slot.classList.add('join');}
+      setTimeout(()=>{ const wr=wrap.getBoundingClientRect(), r=slot.getBoundingClientRect(); fly.classList.remove('hover'); fly.textContent=slot.textContent; place(fly,r.left-wr.left,r.top-wr.top); slot.style.opacity='0'; },reduce?0:520);
+      setTimeout(()=>{ slot.style.opacity='1'; fly.remove(); toc(); },reduce?0:1500);
+    });
+  },t2+1600);
+  T(()=>{why.textContent=x.why; ding();},t2+3400);
+}
+window.addEventListener('resize',()=>{ if(slides[cur].id==='labSlide') runLab(); });
+
+/* nós: o -s cai */
+document.getElementById('nosBtn').onclick=()=>{const n=document.getElementById('nos'); n.innerHTML='levantamo<span class="fall">s</span><span class="pr">-nos</span>'; zas(); setTimeout(()=>{n.querySelector('.fall').classList.add('down')},300); setTimeout(()=>{const f=n.querySelector('.fall'); if(f) f.remove(); ding(); document.getElementById('nosWhy').classList.add('shown')},1400);};
+
+/* ---------- prática 1: mensagens ---------- */
+// [nome, classe, texto com {certa|errada}]
+const CHAT=[
+ ['Leonor','', 'Boa noite, vizinhos! Notícia importante: a partir de amanhã, a avó Rosa {levanta-se|se levanta} com um despertador de luz. Sem barulho! 💡'],
+ ['Sr. Joaquim','', 'Que pena! Eu {nunca me atraso|nunca atraso-me}, mas gosto de ouvir o despertador da Dona Rosa às seis. Faz-me companhia na padaria. 😄'],
+ ['Carmen','me', 'Sr. Joaquim, obrigada pelo pão! Hoje a cliente ri-se muito comigo. Agora {deito-me|me deito} cedo e o telemóvel fica carregado ao lado da cama.'],
+ ['Leonor','', 'E eu finalmente durmo! Primas, a que horas {se levantam|levantam-se} amanhã?'],
+ ['Avó Rosa','', 'Às seis, como sempre, com luz ou sem luz! E ao sábado {sentamo-nos|sentamos-nos} todos no café do Sr. Joaquim. Eu pago os pastéis de nata. 🥐']
+];
+
+const chat=document.getElementById('chat'); let cTot=0,cOk=0,cDone=0;
+CHAT.forEach(([n,cls,t])=>{const m=document.createElement('div');m.className='msg '+cls;
+  m.innerHTML='<b style="color:'+({'Leonor':'var(--leonor)','Sr. Joaquim':'var(--joaquim)','Carmen':'var(--carmen)','Avó Rosa':'var(--avo)'}[n])+'">'+n+'</b>'+t.replace(/\{([^|}]+)\|([^}]+)\}/g,(x,a,b)=>{cTot++; const o=Math.random()<.5?[a,b]:[b,a]; return '<span class="opt" data-ok="'+a+'">'+o.map(v=>'<button type="button">'+v+'</button>').join('')+'</span>'});
+  chat.appendChild(m)});
+chat.querySelectorAll('.opt').forEach(o=>{o.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(o.classList.contains('done')) return; o.classList.add('done'); cDone++;
+  const ok=b.textContent===o.dataset.ok; o.querySelectorAll('button').forEach(x=>{ if(x.textContent===o.dataset.ok) x.classList.add('ok'); else x.classList.add('hide'); });
+  if(ok){cOk++;ding()} else {bad(); const f=document.createElement('span');f.className='fix';f.textContent=' ✓';o.appendChild(f)}
+  if(cDone===cTot) document.getElementById('chatScore').textContent='Resultado: '+cOk+' de '+cTot+' certas.'; })});
+
+/* ---------- prática 2: bilhete ---------- */
+const BIL='Caros vizinhos,<br>Peço desculpa pelo barulho das seis da manhã. Eu <span class="paren">(levantar-se)</span> <b>levanto-me</b> cedo há cinquenta anos e o meu despertador velho acorda o prédio todo. A minha neta Leonor trabalha até à meia-noite e só [[se deita|deitar-se]] às duas. Por isso, agora tenho um despertador de luz: às seis, a luz acende-se e eu [[visto-me|vestir-se]] sem barulho. Quem [[se deita|deitar-se]] tarde, dorme tranquilo! Eu nunca [[me atraso|atrasar-se]] e a minha neta Carmen também já não [[se atrasa|atrasar-se]]. No sábado, nós [[sentamo-nos|sentar-se]] todos no café do Sr. Joaquim, às dez? Eu pago os pastéis de nata!<br><span style="float:right;font-family:Fraunces,serif;font-weight:800;color:var(--avo)">Rosa Silva</span><br>';
+const bil=document.getElementById('bilhete');
+bil.innerHTML=BIL.replace(/\[\[([^|]+)\|([^\]]+)\]\]/g,(x,a,b)=>'<span class="paren">('+b+')</span> <input class="wr" data-ok="'+a+'" autocomplete="off" spellcheck="false" aria-label="'+b+'">');
+let lastInp=null; bil.querySelectorAll('.wr').forEach(i=>i.addEventListener('focus',()=>lastInp=i));
+const K=['ã','õ','ç','á','é','í','ó','ú','â','ê','ô','à'];
+const kb=document.getElementById('keys'); K.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;if(c==='ã')b.className='hot';
+  b.onmousedown=e=>e.preventDefault(); b.onclick=()=>{const i=lastInp||bil.querySelector('.wr'); if(!i) return; const st=i.selectionStart??i.value.length, en=i.selectionEnd??i.value.length; i.value=i.value.slice(0,st)+c+i.value.slice(en); i.focus(); i.setSelectionRange(st+1,st+1)}; kb.appendChild(b)});
+const norm=v=>v.toLowerCase().replace(/[‐‑–—]/g,'-').replace(/\s*-\s*/g,'-').replace(/\s+/g,' ').trim();
+document.getElementById('bilCheck').onclick=()=>{let ok=0; const ins=[...bil.querySelectorAll('.wr')];
+  ins.forEach(i=>{ const nx=i.nextElementSibling&&i.nextElementSibling.classList.contains('sol')?i.nextElementSibling:null; if(nx) nx.remove();
+    if(norm(i.value)===norm(i.dataset.ok)){i.className='wr ok';ok++} else {i.className='wr bad'; const s=document.createElement('span');s.className='sol';s.textContent=' '+i.dataset.ok; i.after(s)} });
+  document.getElementById('bilScore').textContent='Resultado: '+ok+' de '+ins.length+' certas.'; ok===ins.length?ding():toc(); };
+
+/* ---------- dúvidas ---------- */
+const DUV=[
+ ['Com «eu» ou «a Carmen» antes do verbo, onde vai o pronome?','eu sujeito me levanto levanto-me',[['s1','O sujeito não é íman.'],['s2','Eu levanto-me às sete.'],['s3','ES Yo me levanto → PT Eu levanto-me']]],
+ ['Que palavras são ímanes?','íman iman não nunca ninguém também já só',[['s1','não · nunca · ninguém · também · já · só'],['s2','quem? · onde? · quando? · a que horas?'],['s3','Nunca me deito tarde.']]],
+ ['E nas perguntas?','pergunta interrogativa levantas-te te levantas',[['s1','Com palavra de pergunta: A que horas te levantas?'],['s2','Sem palavra de pergunta: Levantas-te cedo?']]],
+ ['Com «nós», o que muda?','nós nos levantamo-nos sentamo-nos',[['s1','O -s do verbo cai antes de -nos.'],['s2','levantamos + nos = levantamo-nos'],['s3','Sentamo-nos aqui.']]]
+];
+const dl=document.getElementById('duvList');
+dl.innerHTML=DUV.map(([q,k,sq])=>'<details data-k="'+(q+' '+k).toLowerCase()+'"><summary>'+q+'</summary><div class="sq">'+sq.map(([c,t])=>'<div class="'+c+'">'+t+'</div>').join('')+'</div></details>').join('');
+const dq=document.getElementById('duvq');
+dq.oninput=()=>{const v=dq.value.toLowerCase().trim(); dl.querySelectorAll('details').forEach(d=>{const hit=!v||d.dataset.k.includes(v); d.style.display=hit?'':'none'; d.open=!!v&&hit;})};
+document.getElementById('duvBtn').onclick=()=>document.getElementById('duv').classList.add('on');
+document.getElementById('duvClose').onclick=()=>document.getElementById('duv').classList.remove('on');
+document.getElementById('duv').onclick=e=>{if(e.target.id==='duv') e.currentTarget.classList.remove('on')};
+
+show(0);
+})();
+</script>
+</body>
+</html>
