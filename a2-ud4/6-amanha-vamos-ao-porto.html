@@ -184,7 +184,7 @@ p.txt{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .mark{color:var(--terra);font-weight:800}
 .cmp .xa{font-style:normal;color:#fff;background:#C0504D;font-weight:800;border-radius:7px;padding:0 .25em}
 .wrong{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:clamp(22px,2.6vw,36px);margin-top:12px;background:#fff;border-radius:16px;padding:10px 18px;border:2px solid var(--borda)}
-.no{color:#C0504D;font-weight:800}.ok{color:#2E8B57;font-weight:800}
+.no{color:#C0504D;font-weight:800}.tw{display:inline-block;background:#FFF1CF;border:2px solid var(--mostarda);color:#7a5a0a;font-weight:800;border-radius:10px;padding:0 .3em}.ok{color:#2E8B57;font-weight:800}
 .scene img.ill,.cover img.ill{width:100%;height:auto;border-radius:22px;box-shadow:0 6px 24px rgba(31,58,95,.14);display:block}
 .say.k{border-color:#5A7FA8} .say.k b{color:#5A7FA8} .say.w{border-color:#555} .say.w b{color:#555}
 .vf{display:flex;flex-direction:column;gap:8px}
@@ -338,9 +338,10 @@ p.txt{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   <span class="pill">Passo 2 · A regra</span>
   <h2>«Vou ir»? Não!</h2>
   <div class="ask" style="margin-top:0">Primeiro, digam a regra por palavras vossas. Depois, toquem em ▶.</div>
-  <div class="step"><div class="rule" style="margin-top:12px">Para um plano com o verbo <b>ir</b>, basta <span class="im">vou</span>, <span class="im">vais</span>, <span class="im">vai</span>… Não se repete o verbo.</div></div>
-  <div class="step"><div class="wrong"><span class="no">✗ Vou ir ao Porto.</span> <span class="ok">✓ Vou ao Porto.</span> <span class="es small">ES Voy a ir a Oporto.</span></div></div>
-  <div class="step"><div class="wrong"><span class="no">✗ Amanhã vamos ir à praia.</span> <span class="ok">✓ Amanhã vamos à praia.</span></div></div>
+  <div class="step"><div class="rule" style="margin-top:12px">Com o verbo <b>ir</b>, quem diz que é futuro é o <b>contexto</b>: palavras como <span class="tw">amanhã</span>, <span class="tw">no sábado</span>, <span class="tw">logo à noite</span>, <span class="tw">para a semana</span>. Por isso, basta <span class="im">vou</span>, <span class="im">vais</span>, <span class="im">vai</span>…</div></div>
+  <div class="step"><div class="wrong"><span class="tw">Amanhã</span> <span class="ok">vamos ao Porto.</span> <span class="small" style="color:#5e5547">→ «amanhã» já diz que é futuro.</span></div></div>
+  <div class="step"><div class="wrong"><span class="tw">No sábado</span> <span class="ok">a avó vai ao Porto.</span> <span class="small" style="color:#5e5547">→ «no sábado» já diz que é futuro.</span></div></div>
+  <div class="step"><div class="wrong"><span class="no">✗ Amanhã vou ir ao Porto.</span> <span class="ok">✓ Amanhã vou ao Porto.</span> <span class="es small">ES Mañana voy a ir a Oporto.</span></div></div>
 </section>
 
 <section class="slide">
@@ -367,7 +368,7 @@ p.txt{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   <h2>Os planos com «ir»</h2>
   <div class="cards">
     <div class="box" style="border-color:var(--azul)"><h3>1 · ir + verbo</h3><p>Vou <b>jantar</b>.<br>Vamos <b>apanhar</b> o comboio.<br><span class="no small">✗ vou a jantar</span></p></div>
-    <div class="box" style="border-color:var(--ima)"><h3>2 · ir (sem repetir)</h3><p><b>Vou</b> ao Porto.<br>Amanhã <b>vamos</b> à praia.<br><span class="no small">✗ vou ir</span></p></div>
+    <div class="box" style="border-color:var(--ima)"><h3>2 · ir: o contexto diz que é futuro</h3><p><b>Amanhã</b> vou ao Porto.<br><b>No sábado</b> vamos à praia.<br><span class="no small">✗ vou ir</span></p></div>
     <div class="box" style="border-color:var(--mostarda)"><h3>3 · ir + a + lugar</h3><p>Vou <b>ao</b> Porto.<br>Vou <b>à</b> padaria.<br><span class="no small">✗ vou a Porto</span></p></div>
   </div>
 </section>
