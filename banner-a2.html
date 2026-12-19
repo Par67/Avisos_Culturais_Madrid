@@ -88,9 +88,9 @@
   /* Pré-visualizar outra data: ?ver=2026-12-18 no fim do endereço */
   var m = /[?&]ver=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);
   if (m) { agora = new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0); }
-  var festas = new Date(2026, 11, 22, 0, 0, 0);
+  var festas = new Date(2026, 11, 24, 0, 0, 0);
   var correio = new Date(2026, 11, 1, 0, 0, 0); /* correio eletrónico de EducaMadrid, de 1/12 a 21/12 */
-  var correioFim = new Date(2026, 11, 22, 0, 0, 0); /* correio até 21/12 */
+  var correioFim = new Date(2026, 11, 24, 0, 0, 0); /* novidades até 23/12 */
   var banda = document.getElementById('banda');
   var etiqueta = document.getElementById('etiqueta-texto');
   function mostra(id) {
@@ -117,7 +117,7 @@
     etiqueta.textContent = 'Boas festas';
     banda.setAttribute('aria-label', 'Boas festas e um próspero Ano Novo! Desejo-lhes dias de alegria e descanso junto da família e dos amigos. Que 2027 seja um ano cheio de português!');
     }
-  /* Caixa de sugestões: de 12/12 a 21/12 inclusive (até ao início das festas) */
+  /* Caixa de sugestões: de 12/12 a 23/12 inclusive (até ao início das festas) */
   if (agora >= new Date(2026, 11, 12) && agora < correioFim) {
     var fx = document.getElementById('aviso-5');
     var w0 = fx.offsetWidth, t0 = parseFloat(getComputedStyle(fx).animationDuration);
